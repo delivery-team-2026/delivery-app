@@ -35,6 +35,7 @@
   --danger: #ef4444;
   --ok: #10b981;
   --info: #38bdf8;
+  --wa: #25d366;
   --font: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -56,7 +57,7 @@ body {
 
 .hidden { display: none !important; }
 
-/* ===== سلاسل الحركة والموشن جرافيكس ===== */
+/* سلاسل الحركة */
 @keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes floatLogo { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
 @keyframes goldSheen { 0% { transform: translateX(-150%) skewX(-25deg); } 100% { transform: translateX(250%) skewX(-25deg); } }
@@ -65,7 +66,7 @@ body {
 @keyframes dynamicPop { 0% { transform: scale(0.9) translateY(-20px); opacity: 0; } 60% { transform: scale(1.03) translateY(3px); opacity: 1; } 100% { transform: scale(1) translateY(0); } }
 @keyframes flowGlow { 0%, 100% { filter: drop-shadow(0 0 6px rgba(245,196,0,0.4)); } 50% { filter: drop-shadow(0 0 16px rgba(245,196,0,0.8)); } }
 
-/* ===== شاشة الافتتاح (Splash Screen) ===== */
+/* شاشة الافتتاح */
 #splash {
   position: fixed; inset: 0;
   background: radial-gradient(circle at center, #1e1b10 0%, #0a0a0c 100%);
@@ -87,10 +88,9 @@ body {
   animation: flowGlow 3s ease-in-out infinite;
 }
 
-/* ===== الهيدر الزجاجي (Frosted Glass Header) ===== */
 header {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(14, 15, 18, 0.82);
+  background: rgba(14, 15, 18, 0.85);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-glass);
   padding: 16px 22px;
@@ -113,7 +113,6 @@ header small { font-size: 12px; color: var(--ink-muted); font-weight: 500; displ
 
 main { padding: 18px 16px; display: grid; gap: 18px; max-width: 580px; margin: 0 auto; }
 
-/* ===== كارت الترحيب الفاخر (Hero Card) ===== */
 .hero {
   position: relative; overflow: hidden;
   background: linear-gradient(145deg, #1b1913 0%, #111114 100%);
@@ -128,7 +127,7 @@ main { padding: 18px 16px; display: grid; gap: 18px; max-width: 580px; margin: 0
   animation: goldSheen 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
-.hero h2 { font-size: 20px; font-weight: 900; color: var(--gold); letter-spacing: -0.3px; }
+.hero h2 { font-size: 20px; font-weight: 900; color: var(--gold); }
 .hero .heroSub { font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px; }
 .hero p { font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; line-height: 1.6; }
 .heroLogo {
@@ -139,7 +138,6 @@ main { padding: 18px 16px; display: grid; gap: 18px; max-width: 580px; margin: 0
   animation: floatLogo 3.5s ease-in-out infinite;
 }
 
-/* ===== الكروت الزجاجية (Glassmorphic Cards) ===== */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
@@ -148,13 +146,12 @@ main { padding: 18px 16px; display: grid; gap: 18px; max-width: 580px; margin: 0
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
   animation: cardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.card:hover { border-color: rgba(245, 196, 0, 0.35); box-shadow: 0 14px 35px rgba(0,0,0,0.5); }
+.card:hover { border-color: rgba(245, 196, 0, 0.35); }
 .card h3 { font-size: 16.5px; font-weight: 800; color: #fff; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .muted { color: var(--ink-muted); font-size: 13.5px; line-height: 1.8; }
 .empty { text-align: center; color: var(--ink-muted); padding: 36px 14px; font-weight: 600; font-size: 14px; }
 
-/* ===== الحقول والمدخلات الفخمة ===== */
 input, textarea {
   width: 100%; padding: 13px 16px;
   background: rgba(10, 11, 14, 0.85);
@@ -171,38 +168,31 @@ input:focus, textarea:focus {
 }
 textarea { min-height: 84px; resize: vertical; }
 
-/* ===== الأزرار والمؤثرات التفاعلية ===== */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   width: 100%; padding: 13px 20px; border: 0; border-radius: 14px;
   background: linear-gradient(135deg, #d4a017 0%, #f5c400 100%);
-  color: #0d0e12; font-size: 15px; font-weight: 800;
+  color: #0d0e12; font-size: 15px; font-weight: 800; text-decoration: none;
   cursor: pointer; position: relative; overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
   box-shadow: 0 6px 18px rgba(245, 196, 0, 0.28);
 }
-.btn::after {
-  content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transform: skewX(-20deg); transition: left 0.6s ease; pointer-events: none;
-}
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(245, 196, 0, 0.42); }
-.btn:hover::after { left: 160%; }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-.btn.small { width: auto; padding: 8px 16px; font-size: 13px; border-radius: 999px; }
+.btn.small { width: auto; padding: 7px 14px; font-size: 13px; border-radius: 999px; }
 .btn.ok { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,0.3); }
+.btn.wa { background: linear-gradient(135deg, #128c7e 0%, #25d366 100%); color: #fff; box-shadow: 0 6px 16px rgba(37,211,102,0.3); }
 .btn.danger { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); color: #fff; box-shadow: 0 6px 16px rgba(239,68,68,0.3); }
 .btn.grey { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; box-shadow: none; }
 .btn.grey:hover { background: rgba(255,255,255,0.14); }
 
 .link { background: none; border: 0; color: var(--gold); font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: underline; margin-top: 14px; }
 
-/* ===== التاغات وحالات الطلب (Neon Tags) ===== */
 .tag {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
 }
 .tag.new { background: rgba(245, 196, 0, 0.15); color: #f5c400; border: 1px solid rgba(245, 196, 0, 0.3); }
 .tag.accepted { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
@@ -210,7 +200,7 @@ textarea { min-height: 84px; resize: vertical; }
 .tag.delivered { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
 .tag.cancelled { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
 
-/* ===== خطوات مسار الطلب (Stepper) ===== */
+/* خط مسار الطلب */
 .stepper { position: relative; display: flex; justify-content: space-between; margin: 20px 0 10px; }
 .stepper .line {
   position: absolute; top: 18px; left: 10%; right: 10%; height: 3px;
@@ -220,7 +210,7 @@ textarea { min-height: 84px; resize: vertical; }
   height: 100%; width: var(--w);
   background: linear-gradient(90deg, #d4a017, #f5c400);
   box-shadow: 0 0 10px var(--gold-glow);
-  border-radius: 999px; transition: none;
+  border-radius: 999px;
 }
 .step { position: relative; z-index: 1; text-align: center; flex: 1; }
 .dot {
@@ -230,15 +220,11 @@ textarea { min-height: 84px; resize: vertical; }
   font-size: 15px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .step.done .dot { background: var(--gold); border-color: #ffe066; color: #000; box-shadow: 0 0 16px var(--gold-glow); }
-.step.now .dot {
-  background: #231f0d; border-color: var(--gold);
-  transform: scale(1.12);
-}
+.step.now .dot { background: #231f0d; border-color: var(--gold); transform: scale(1.12); }
 .step small { display: block; margin-top: 7px; color: var(--ink-muted); font-size: 11px; font-weight: 600; }
 .step.done small { color: #fff; }
 .step.now small { color: var(--gold); }
 
-/* ===== التبويبات المتطورة (Sliding Tabs) ===== */
 .tabs {
   display: flex; gap: 4px;
   background: rgba(18, 19, 24, 0.9);
@@ -249,23 +235,19 @@ textarea { min-height: 84px; resize: vertical; }
 .tabs button {
   flex: 1; border: 0; background: transparent; padding: 9px 12px;
   border-radius: 999px; font-weight: 700; font-size: 13.5px;
-  color: var(--ink-muted); cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--ink-muted); cursor: pointer; transition: all 0.3s;
 }
 .tabs button.active {
   background: linear-gradient(135deg, #d4a017, #f5c400);
   color: #0b0c0e; box-shadow: 0 4px 14px rgba(245, 196, 0, 0.3);
 }
 
-/* ===== الأرباح والإحصائيات المضيئة ===== */
 .periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .pcard {
   background: linear-gradient(160deg, #181920 0%, #0f1013 100%);
   border: 1px solid rgba(245, 196, 0, 0.14); border-radius: 18px;
   padding: 14px 8px; text-align: center;
-  transition: transform 0.3s, border-color 0.3s;
 }
-.pcard:hover { transform: translateY(-3px); border-color: var(--gold); }
 .pcard span { color: var(--ink-muted); font-size: 12px; font-weight: 600; }
 .pcard b { display: block; font-size: 22px; color: #fff; margin: 4px 0 2px; font-weight: 800; }
 .pcard em { display: block; font-style: normal; color: var(--gold); font-weight: 700; font-size: 13.5px; }
@@ -278,7 +260,6 @@ textarea { min-height: 84px; resize: vertical; }
 .totalBox span { color: var(--ink-muted); font-size: 13px; }
 .totalBox b { display: block; font-size: 34px; color: var(--gold); font-weight: 900; margin-top: 4px; text-shadow: 0 0 20px rgba(245,196,0,0.3); }
 
-/* ===== بانر الطلب الجديد (Dynamic Island Notification) ===== */
 .banner {
   position: fixed; top: -140px; left: 50%; transform: translateX(-50%);
   width: calc(100% - 24px); max-width: 480px;
@@ -296,7 +277,6 @@ textarea { min-height: 84px; resize: vertical; }
 .banner .muted { font-size: 12.5px; color: #cbd5e1; }
 .banner .btns { display: flex; gap: 8px; flex-shrink: 0; }
 
-/* ===== التوست المنبثق (Toast Pill) ===== */
 .toast {
   position: fixed; top: 22px; left: 50%;
   background: rgba(18, 19, 24, 0.94);
@@ -311,7 +291,6 @@ textarea { min-height: 84px; resize: vertical; }
 .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .toast.ok { border-color: var(--ok); color: #34d399; }
 
-/* شاشة تسجيل الدخول */
 .authWrap { max-width: 420px; margin: 50px auto 20px; padding: 0 16px; }
 .brand { text-align: center; margin-bottom: 24px; }
 .brandImg {
@@ -321,33 +300,25 @@ textarea { min-height: 84px; resize: vertical; }
   animation: floatLogo 3.2s ease-in-out infinite;
 }
 .brand p { color: var(--ink-muted); font-size: 14px; font-weight: 500; }
-
 .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .list { display: grid; gap: 14px; }
 
-/* ===== حركة الكروت: تتشغل بس أول ظهور أو لما الحالة تتغير ===== */
 .card.noanim { animation: none !important; }
 @keyframes growBar { from { width: 0; } to { width: var(--w); } }
 .stepper.anim .line div { animation: growBar 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation: none !important; transition: none !important; }
-}
 </style>
 </head>
 <body>
 
-<!-- شاشة البداية -->
 <div id="splash">
   <img class="splashImg" src="1000115413.jpg" alt="مكتب السلطان">
   <h2>مكتب السلطان</h2>
 </div>
 
-<!-- التنبيهات المنبثقة -->
 <div id="toast" class="toast"></div>
 <div id="banner" class="banner"></div>
 
-<!-- شاشة تسجيل الدخول -->
+<!-- شاشة الدخول -->
 <section id="authView" class="hidden">
   <div class="authWrap">
     <div class="brand">
@@ -398,13 +369,14 @@ textarea { min-height: 84px; resize: vertical; }
       <div>
         <h2>جاهز للمشوار اليوم؟ 🛵</h2>
         <p class="heroSub">الطلبات بانتظارك</p>
-        <p>اقبل الطلب فور صدوره وسيتم احتساب نسبتك آلياً بمجرد التسليم.</p>
+        <p>اضغط فحص الصوت لضمان تلقي الإشعارات، واقبل الطلب بمجرد صدوره.</p>
       </div>
       <img src="1000115413.jpg" alt="" class="heroLogo">
     </div>
   </div>
-  <div style="padding:12px 16px 0; max-width:580px; margin:0 auto">
+  <div style="padding:12px 16px 0; max-width:580px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap">
     <button id="availBtn" class="btn small" data-act="avail">🟢 متاح لاستقبال الطلبات</button>
+    <button class="btn grey small" data-act="testSound">🔔 فحص صوت التنبيه</button>
   </div>
   <nav class="tabs">
     <button data-tab="open" id="tab-open" class="active">المتاحة</button>
@@ -458,11 +430,10 @@ textarea { min-height: 84px; resize: vertical; }
     <input id="address" placeholder="عنوان الاستلام والتسليم بالتفصيل" required>
     <input id="coupon" placeholder="كود الخصم أو كود الترحيب (إن وجد)">
     <input id="budget" type="number" min="0" placeholder="ميزانية تقديرية للمشتريات (جنيه)">
-    <button class="btn" type="submit">إرسال الطلب فوراً</button>
+    <button class="btn" type="submit">إرسال الطلب فوراً 🚀</button>
   </form>
 </section>
 
-<!-- كود Firebase و JavaScript بكامل المنطق البرمجي -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -498,7 +469,23 @@ const emailOf = phone => phone.replace(/\D/g,'') + '@delivery.app';
 const tsOf = o => o.createdAt?.toMillis?.() ?? Date.now();
 const doneTime = o => o.deliveredAt?.toMillis?.() ?? o.createdAt?.toMillis?.() ?? 0;
 
-// ===== حركة الكروت: تتشغل بس أول ظهور أو لما الحالة تتغير =====
+function timeAgo(ms) {
+  if (!ms) return '';
+  const diffSec = Math.floor((Date.now() - ms) / 1000);
+  if (diffSec < 60) return 'منذ لحظات';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) return `منذ ${diffHours} ساعة`;
+  return `منذ ${Math.floor(diffHours / 24)} يوم`;
+}
+
+function waLink(phone, msg) {
+  let clean = String(phone || '').replace(/\D/g, '');
+  if (clean.startsWith('0')) clean = '2' + clean;
+  return `https://wa.me/${clean}?text=${encodeURIComponent(msg || '')}`;
+}
+
 const seenStatus = {};
 const fresh = o => { const changed = seenStatus[o.id] !== o.status; seenStatus[o.id] = o.status; return changed; };
 
@@ -510,7 +497,6 @@ function toast(msg, cls = '') {
   t._h = setTimeout(() => t.classList.remove('show'), 3300);
 }
 
-// ===== نغمات ورنين التنبيه للمناديب =====
 let audioCtx = null, ringTimer = null, ringStopper = null;
 
 function getAudio() {
@@ -519,6 +505,7 @@ function getAudio() {
   return audioCtx;
 }
 document.addEventListener('click', () => { try { getAudio(); } catch {} }, { once: true });
+document.addEventListener('touchstart', () => { try { getAudio(); } catch {} }, { once: true });
 
 function chime() {
   try {
@@ -542,7 +529,7 @@ function startRing(order) {
   const b = $('banner');
   b.innerHTML = `
     <div>
-      <b>⚡ طلب توصيل متاح الآن!</b>
+      <b>⚡ طلب توصيل جديد متاح!</b>
       <div class="muted">${esc(order.items)}</div>
       <div class="muted" style="color:var(--gold)">📍 ${esc(order.address)}</div>
     </div>
@@ -586,7 +573,6 @@ function summarize(list, p) {
   return { count: inP.length, earn: inP.reduce((s, o) => s + (o.deliveryFee || 0) * AGENT_SHARE, 0) };
 }
 
-// ===== تسجيل الدخول والاشتراك =====
 function setMode(m) {
   mode = m;
   $('name').classList.toggle('hidden', m !== 'register');
@@ -642,11 +628,9 @@ onAuthStateChanged(auth, async user => {
   profile.role === 'agent' ? startAgent() : profile.role === 'restaurant' ? startRestaurant() : startCustomer();
 });
 
-// ===== لوحة العميل =====
 let coupons = [];
 let myWelcome = null;
 const discountOf = o => (o.adminDiscount || 0) + (o.couponDiscount || 0);
-const adminCut = o => (o.deliveryFee || 0) * ADMIN_SHARE - discountOf(o);
 const payNow = o => (o.deliveryFee || 0) - discountOf(o);
 const discountLabel = o => {
   if (o.adminDiscount) return `🎁 كود ترحيبي: خصم ${o.adminDiscount} جنيه`;
@@ -708,7 +692,7 @@ function startCustomer() {
 
 function errHtml(err) {
   const m = String(err?.message || '').match(/https?:\/\/\S+/);
-  return `<p class="empty">تعذر تحميل الطلبات.${m ? ` <a href="${m[0]}" target="_blank" style="color:var(--gold)">اضغط هنا لتفعيل الفهرس مرة واحدة ✅</a>` : ''}</p>`;
+  return `<p class="empty">تعذر تحميل الطلبات.${m ? ` <a href="${m[0]}" target="_blank" style="color:var(--gold)">اضغط هنا لتفعيل فهرس Firestore مرة واحدة ✅</a>` : ''}</p>`;
 }
 
 function stepperHtml(status, anim) {
@@ -733,11 +717,16 @@ function stepperHtml(status, anim) {
 
 function orderCardCustomer(o, i) {
   const ch = fresh(o);
+  const adminWa = waLink(ADMIN_PHONE, `مرحباً، أستفسر بخصوص طلبي #${o.id.slice(-5)}: ${o.items}`);
   return `
   <div class="card ${ch ? '' : 'noanim'}" style="animation-delay:${i * 0.06}s">
-    <div class="row"><b>طلب #${esc(o.id.slice(-5))}</b><span class="tag ${o.status}">${STATUS[o.status]}</span></div>
+    <div class="row">
+      <b>طلب #${esc(o.id.slice(-5))} <span class="muted" style="font-size:11px">(${timeAgo(tsOf(o))})</span></b>
+      <span class="tag ${o.status}">${STATUS[o.status]}</span>
+    </div>
     <p class="muted" style="margin-top:6px">🛒 <b>الأصناف:</b> ${esc(o.items)}</p>
     <p class="muted">📍 <b>العنوان:</b> ${esc(o.address)}</p>
+    ${o.agentName ? `<p class="muted" style="color:var(--gold)">🛵 كابتن التوصيل: <b>${esc(o.agentName)}</b></p>` : ''}
     ${o.status !== 'cancelled' ? invoiceHtml(o) : ''}
     ${o.status !== 'cancelled' ? stepperHtml(o.status, ch) : ''}
     ${o.status === 'delivered' && o.agentId ? (o.rating
@@ -745,15 +734,16 @@ function orderCardCustomer(o, i) {
       : `<p class="muted" style="margin-top:8px">قيّم كابتن التوصيل:</p><div class="actions">${[1,2,3,4,5].map(n => `<button class="btn grey small" data-act="rate" data-id="${o.id}" data-stars="${n}">${n} ⭐</button>`).join('')}</div>`) : ''}
     ${o.issue ? `<p class="muted" style="color:#f87171;margin-top:8px">⚠️ بلاغك قيد المتابعة: ${esc(o.issue)}</p>` : ''}
     <div class="actions">
+      ${o.agentPhone ? `<a class="btn small" href="tel:+2${esc(o.agentPhone)}">📞 اتصال بالكابتن</a>` : ''}
       ${o.status === 'new' ? `<button class="btn danger small" data-act="cancel" data-id="${o.id}">إلغاء الطلب</button>` : ''}
-      ${o.status === 'delivered' || o.status === 'cancelled' ? `<button class="btn grey small" data-act="reorder" data-id="${o.id}">🔁 طلب مطابق مرة أخرى</button>` : ''}
+      ${o.status === 'delivered' || o.status === 'cancelled' ? `<button class="btn grey small" data-act="reorder" data-id="${o.id}">🔁 تكرار الطلب</button>` : ''}
       ${o.status !== 'cancelled' && o.status !== 'delivered' ? `<button class="btn grey small" data-act="report" data-id="${o.id}">⚠️ إبلاغ عن مشكلة</button>` : ''}
-      <a class="btn small" style="text-decoration:none" href="tel:+2${ADMIN_PHONE}">📞 اتصال بالإدارة</a>
+      <a class="btn wa small" target="_blank" href="${adminWa}">💬 واتساب الإدارة</a>
+      <a class="btn grey small" href="tel:+2${ADMIN_PHONE}">📞 هاتف</a>
     </div>
   </div>`;
 }
 
-// ===== إرسال الطلب =====
 $('orderForm').onsubmit = async e => {
   e.preventDefault();
   const items = $('items').value.trim();
@@ -794,12 +784,11 @@ $('orderForm').onsubmit = async e => {
   toast('تم إرسال طلبك للمناديب بنجاح 🚀', 'ok');
 };
 
-// ===== شاشة المطعم =====
 function startRestaurant() {
   $('restName').textContent = profile.name;
   show('restView');
-  unsubs.push(onSnapshot(query(collection(db, 'orders'), where('restaurantId', '==', me.uid)), snap => {
-    const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsOf(b) - tsOf(a));
+  unsubs.push(onSnapshot(query(collection(db, 'orders'), where('restaurantId', '==', me.uid), orderBy('createdAt', 'desc'), limit(50)), snap => {
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     $('restOrders').innerHTML = list.length
       ? list.map((o, i) => restCard(o, i)).join('')
       : '<p class="empty">لا توجد طلبات جارية حالياً</p>';
@@ -810,14 +799,20 @@ function restCard(o, i) {
   const ch = fresh(o);
   return `
   <div class="card ${ch ? '' : 'noanim'}" style="animation-delay:${i * 0.06}s">
-    <div class="row"><b>عميل: ${esc(o.customerName)}</b><span class="tag ${o.status}">${STATUS[o.status]}</span></div>
+    <div class="row">
+      <b>عميل: ${esc(o.customerName)} <span class="muted" style="font-size:11px">(${timeAgo(tsOf(o))})</span></b>
+      <span class="tag ${o.status}">${STATUS[o.status]}</span>
+    </div>
     <p class="muted">📞 ${esc(o.customerPhone)}</p>
     <p class="muted">🛒 ${esc(o.items)}</p>
     <p class="muted">📍 ${esc(o.address)}</p>
     ${o.agentId
       ? `<div style="margin-top:10px;background:rgba(245,196,0,0.06);border:1px solid rgba(245,196,0,0.2);border-radius:14px;padding:12px">
            <div>🛵 كابتن التوصيل: <b>${esc(o.agentName)}</b></div>
-           ${o.agentPhone ? `<div class="actions"><a class="btn small" style="text-decoration:none" href="tel:+2${esc(o.agentPhone)}">📞 اتصال بالمندوب</a></div>` : ''}
+           <div class="actions">
+             ${o.agentPhone ? `<a class="btn small" href="tel:+2${esc(o.agentPhone)}">📞 اتصال بالكابتن</a>` : ''}
+             ${o.agentPhone ? `<a class="btn wa small" target="_blank" href="${waLink(o.agentPhone, `مرحباً كابتن ${o.agentName}، بخصوص أوردر مطعم ${profile.name}`)}">💬 واتساب</a>` : ''}
+           </div>
          </div>`
       : '<p class="muted" style="color:var(--gold)">⏳ في انتظار قبول أحد المناديب...</p>'}
     ${o.status === 'new' ? `<div class="actions"><button class="btn danger small" data-act="restCancel" data-id="${o.id}">إلغاء الطلب</button></div>` : ''}
@@ -842,7 +837,6 @@ $('restForm').onsubmit = async e => {
   toast('تم تعميم الطلب على الكباتن بنجاح ✅', 'ok');
 };
 
-// ===== شاشة المندوب =====
 function startAgent() {
   $('agentName').textContent = profile.name;
   $('slotOrderA').appendChild($('orderSection'));
@@ -872,7 +866,7 @@ function startAgent() {
     profile = { ...profile, ...s.data() };
     const b = $('availBtn');
     if (b) {
-      b.textContent = isAvail() ? '🟢 متاح لاستقبال الطلبات (اضغط للإيقاف المؤقت)' : '⚪ في استراحة (اضغط للعودة للعمل)';
+      b.textContent = isAvail() ? '🟢 متاح لاستقبال الطلبات' : '⚪ في استراحة (اضغط للعودة)';
       b.className = 'btn small ' + (isAvail() ? 'ok' : 'grey');
     }
   }));
@@ -882,7 +876,7 @@ function startAgent() {
     renderAccount();
   }));
 
-  unsubs.push(onSnapshot(query(collection(db, 'orders'), where('agentId', '==', me.uid), orderBy('createdAt', 'desc'), limit(200)), snap => {
+  unsubs.push(onSnapshot(query(collection(db, 'orders'), where('agentId', '==', me.uid), orderBy('createdAt', 'desc'), limit(150)), snap => {
     mine = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsOf(b) - tsOf(a));
     $('sec-mine').innerHTML = mine.length
       ? mine.map((o, i) => mineCard(o, i)).join('')
@@ -894,7 +888,6 @@ function startAgent() {
 }
 
 let agentTotals = { cnt: 0, fee: 0, disc: 0 };
-// إجماليات دقيقة من السيرفر (بتقرأ عدادات مش الطلبات نفسها) لكل الطلبات المسلمة
 async function refreshAgentTotals() {
   try {
     const q = query(collection(db, 'orders'), where('agentId', '==', me.uid), where('status', '==', 'delivered'));
@@ -909,8 +902,6 @@ async function refreshAgentTotals() {
     renderEarn();
     renderAccount();
   } catch (e) {
-    // لو الحساب من السيرفر فشل، نحسب من الطلبات اللي محمّلة عندنا بدل ما يطلع صفر
-    console.warn('totals', e);
     const done = mine.filter(o => o.status === 'delivered');
     agentTotals = {
       cnt: done.length,
@@ -972,14 +963,18 @@ function openCard(o, i) {
   const ch = fresh(o);
   return `
   <div class="card ${ch ? '' : 'noanim'}" style="animation-delay:${i * 0.06}s">
-    <div class="row"><b>${o.restaurantName ? '🍽️ طلب مطعم: ' + esc(o.restaurantName) : 'طلب عميل مباشر'}</b><span class="tag new">جديد متاح</span></div>
+    <div class="row">
+      <b>${o.restaurantName ? '🍽️ طلب مطعم: ' + esc(o.restaurantName) : 'طلب عميل مباشر'}</b>
+      <span class="tag new">جديد متاح</span>
+    </div>
     <p class="muted">🛒 <b>الأصناف:</b> ${esc(o.items)}</p>
     <p class="muted">📍 <b>المكان:</b> ${esc(o.address)}</p>
-    <p class="muted">💰 الميزانية التقديرية: ${esc(o.budget || 'غير محددة')} جنيه</p>
+    <p class="muted">💰 ميزانية تقديرية: ${esc(o.budget || 'غير محددة')} جنيه</p>
     <p class="muted" style="color:var(--gold);font-weight:700">🛵 أجرة المشوار: ${payNow(o)} جنيه (نصيبك الصافي: ${Math.round(o.deliveryFee * AGENT_SHARE)} جنيه)</p>
     <div class="actions">
       <button class="btn ok small" data-act="accept" data-id="${o.id}">قبول المشوار 🛵</button>
       <button class="btn grey small" data-act="ret" data-id="${o.id}">تخطي</button>
+      <a class="btn grey small" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}">📍 الخريطة</a>
     </div>
   </div>`;
 }
@@ -988,18 +983,26 @@ function mineCard(o, i) {
   const ch = fresh(o);
   const nxt = NEXT[o.status];
   const label = o.status === 'accepted' ? 'خرجت للتوصيل 🛵' : 'تم التسليم وقبض المبلغ ✅';
+  const cWa = waLink(o.customerPhone, `مرحباً، أنا كابتن ${profile.name} من مكتب السلطان بخصوص طلبك`);
   return `
   <div class="card ${ch ? '' : 'noanim'}" style="animation-delay:${i * 0.06}s">
-    <div class="row"><b>${esc(o.customerName)}${o.restaurantName ? ` <span class="muted">(مطعم: ${esc(o.restaurantName)})</span>` : ''}</b><span class="tag ${o.status}">${STATUS[o.status]}</span></div>
+    <div class="row">
+      <b>${esc(o.customerName)}${o.restaurantName ? ` <span class="muted">(مطعم: ${esc(o.restaurantName)})</span>` : ''}</b>
+      <span class="tag ${o.status}">${STATUS[o.status]}</span>
+    </div>
     <p class="muted">📞 هاتف العميل: <a href="tel:${esc(o.customerPhone)}" style="color:var(--gold);text-decoration:none;font-weight:700">${esc(o.customerPhone)}</a></p>
     <p class="muted">🛒 الأصناف: ${esc(o.items)}</p>
     <p class="muted">📍 العنوان: ${esc(o.address)}</p>
     ${o.adminNote ? `<p class="muted" style="color:var(--gold)">📝 تنبيه الإدارة: ${esc(o.adminNote)}</p>` : ''}
+    <div class="actions">
+      <a class="btn small" href="tel:${esc(o.customerPhone)}">📞 اتصال</a>
+      <a class="btn wa small" target="_blank" href="${cWa}">💬 واتساب</a>
+      <a class="btn grey small" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}">📍 الخريطة</a>
+    </div>
     ${nxt ? `<button class="btn small" style="margin-top:12px" data-act="next" data-id="${o.id}">${label}</button>` : ''}
   </div>`;
 }
 
-// ===== إجراءات الأوامر والتعاملات =====
 async function acceptOrder(id) {
   if (!isAvail()) return toast('قم بتفعيل حالتك إلى (متاح) أولاً 🟢');
   const ref = doc(db, 'orders', id);
@@ -1022,13 +1025,18 @@ const actions = {
   dismiss: () => stopRing(),
   accept: id => acceptOrder(id),
   ret: id => updateDoc(doc(db, 'orders', id), { declinedBy: arrayUnion(me.uid) }),
+  testSound: () => {
+    chime();
+    navigator.vibrate?.([300, 150, 300]);
+    toast('جرس التنبيه يعمل بنجاح 🔔', 'ok');
+  },
   restCancel: async id => {
     if (!confirm('هل تريد بالتأكيد إلغاء هذا الطلب؟')) return;
     await updateDoc(doc(db, 'orders', id), { status: 'cancelled', cancelReason: 'ألغاه المطعم' });
     toast('تم إلغاء الطلب');
   },
   cancel: async id => {
-    const reason = prompt('يرجى كتابة سبب الإلغاء إن رغبت (اختياري)');
+    const reason = prompt('يرجى كتابة سبب الإلغاء (اختياري)');
     if (reason === null) return;
     await updateDoc(doc(db, 'orders', id), { status: 'cancelled', cancelReason: reason.trim() || 'ألغاه العميل' });
     toast('تم إلغاء طلبك');
