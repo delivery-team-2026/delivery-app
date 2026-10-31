@@ -3,163 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الإدارة</title>
+<title>لوحة الإدارة | مكتب السلطان</title>
 <style>
 :root{
-  --bg:#fff9f3; --ink:#243447; --muted:#7a8799;
-  --sage:#19b8a6; --sage2:#7fe0cf; --soft:#e6faf6; --sand:#fff4dc;
-  --warm:#f29f2c; --danger:#ff6b7a; --line:#efeaf7;
-  --pink:#ff7ab6; --sun:#ffd166;
+  --bg:#fffaf0; --ink:#141414; --muted:#7a7468;
+  --sage:#d4a017; --sage2:#f5c400; --soft:#fff6d6; --sand:#fff3c4;
+  --warm:#b8860b; --danger:#d9534f; --ok:#2e9e6a; --line:#eee6cf; --wa:#25d366;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
-body{background:var(--bg);color:var(--ink);min-height:100vh;animation:softIn .8s ease both}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
 .hidden{display:none!important}
-
-/* ===== الحركات ===== */
-@keyframes softIn{from{opacity:0}to{opacity:1}}
-@keyframes rise{0%{opacity:0;transform:translateY(20px) scale(.96)}65%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:none}}
-@keyframes sheetUp{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes toastIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
-
-/* ===== الهيدر ===== */
-header{background:linear-gradient(120deg,var(--sage),var(--sage2));color:#fff;padding:22px 30px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(95,157,146,.25)}
-header h1{font-size:22px;font-weight:600;letter-spacing:.2px}
-header small{opacity:.85;display:block;margin-top:4px;font-size:13px}
-.ghostBtn{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .3s}
-.ghostBtn:hover{background:rgba(255,255,255,.18)}
-
-.wrap{max-width:1150px;margin:0 auto;padding:26px 22px 60px;display:grid;gap:22px}
-
-/* ===== الكروت ===== */
-.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(38,54,58,.05);border:1px solid var(--line);animation:rise .6s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .35s}
-.card:hover{box-shadow:0 12px 32px rgba(38,54,58,.09)}
-.card h3{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink)}
-
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.stat{background:var(--soft);border-radius:18px;padding:18px;transition:transform .4s}
-.stat:hover{transform:translateY(-3px)}
+header{background:#141414;color:#fff;border-bottom:3px solid var(--sage2);padding:18px 26px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+header h1{font-size:22px;color:var(--sage2)}
+header small{opacity:.8;display:block;margin-top:4px;font-size:13px;color:#cbd5e1}
+.ghostBtn{background:transparent;border:1px solid var(--sage2);color:var(--sage2);padding:7px 16px;border-radius:999px;cursor:pointer}
+.ghostBtn:hover{background:var(--sage2);color:#000}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px;display:grid;gap:20px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.04);border:1px solid var(--line)}
+.card h3{font-size:16.5px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:16px;padding:16px}
 .stat span{color:var(--muted);font-size:13px}
-.stat b{display:block;font-size:28px;color:var(--sage);margin-top:8px;font-weight:600}
-.stat.warm{background:var(--sand)}
-.stat.warm b{color:var(--warm)}
-
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media (max-width:820px){.grid2{grid-template-columns:1fr}header{padding:18px}}
-
-/* ===== الحقول والزراير ===== */
-input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;font-size:15px;background:#fcfefd;transition:border-color .35s,box-shadow .35s,background .35s}
-input:focus,textarea:focus{outline:none;border-color:var(--sage2);box-shadow:0 0 0 4px rgba(140,195,182,.25);background:#fff}
+.stat b{display:block;font-size:26px;color:var(--warm);margin-top:6px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}header{padding:16px}}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;font-size:14.5px;background:#fffdfa}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--sage2);box-shadow:0 0 0 3px rgba(245,196,0,.25)}
 textarea{min-height:76px;resize:vertical}
-.btn{padding:12px 20px;border:0;border-radius:14px;background:linear-gradient(120deg,var(--sage),var(--sage2));color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:transform .3s,box-shadow .3s,filter .3s}
-.btn:hover{box-shadow:0 10px 22px rgba(25,184,166,.35);transform:translateY(-2px) scale(1.02)}
-.btn:active{transform:scale(.97)}
-.btn.danger{background:var(--danger)}
-.btn.small{padding:7px 14px;font-size:13px;border-radius:999px}
-.btn.full{width:100%}
-button:disabled{opacity:.6}
-
-.list{display:grid;gap:12px}
-.item{border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;cursor:pointer;transition:transform .35s,box-shadow .35s,border-color .35s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.item:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(38,54,58,.07);border-color:var(--sage2)}
-.item b{font-weight:600}
-.muted{color:var(--muted);font-size:13px;line-height:1.8}
-.earnPill{background:var(--sand);color:var(--warm);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.empty{color:var(--muted);text-align:center;padding:22px}
-
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th{color:var(--muted);font-weight:normal;font-size:13px}
-tbody tr{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;transition:background .3s}
-tbody tr:hover{background:#f7fbfa}
-
-.tag{padding:4px 11px;border-radius:999px;font-size:12px;background:var(--soft);color:var(--sage);white-space:nowrap}
-.tag.new{background:var(--sand);color:var(--warm)}
-.tag.accepted{background:#e9eef9;color:#4a67a8}
-.tag.out{background:#f0ebf8;color:#7a5ea8}
-.tag.delivered{background:#e4f3ec;color:#3f8a64}
-.tag.cancelled{background:#f8e7e5;color:var(--danger)}
-
-/* ===== تسجيل الدخول ===== */
-.login{max-width:380px;margin:90px auto;padding:0 16px}
-.login .card{padding:30px}
-
-/* ===== صفحة المندوب ===== */
-#panel{position:fixed;inset:0;background:rgba(38,54,58,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:40;animation:fade .35s ease both}
-#panel .sheet{background:#fff;border-radius:26px;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.18);animation:sheetUp .5s cubic-bezier(.2,.8,.2,1) both}
-.sheetHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
-.sheetHead h2{font-size:22px;font-weight:600}
-.closeBtn{background:var(--soft);border:0;width:38px;height:38px;border-radius:50%;font-size:20px;color:var(--sage);cursor:pointer;transition:transform .3s,background .3s;flex-shrink:0}
-.closeBtn:hover{transform:rotate(90deg);background:#d9ebe6}
-
-.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.pcard{background:linear-gradient(160deg,var(--soft),#fff);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .35s}
-.pcard:hover{transform:translateY(-3px)}
-.pcard span{color:var(--muted);font-size:13px}
-.pcard b{display:block;font-size:26px;color:var(--sage);margin:6px 0 2px;font-weight:600}
-.pcard small{color:var(--muted);font-size:12px}
-.pcard em{display:block;font-style:normal;color:var(--warm);font-weight:600;margin-top:8px;font-size:15px}
-.pcard:nth-child(2){animation-delay:.08s}
-.pcard:nth-child(3){animation-delay:.16s}
-
-.seg{display:flex;gap:6px;background:var(--soft);border-radius:999px;padding:5px;margin-bottom:14px;flex-wrap:wrap}
-.seg button{flex:1;min-width:70px;border:0;background:transparent;padding:9px 10px;border-radius:999px;color:var(--muted);font-weight:600;cursor:pointer;transition:all .35s}
-.seg button.active{background:#fff;color:var(--sage);box-shadow:0 4px 12px rgba(38,54,58,.08)}
-
-.orderRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid var(--line);animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
-.orderRow:last-child{border-bottom:0}
-.orderRow .muted{font-size:12.5px}
-
-/* ===== التوست ===== */
-.toast{position:fixed;top:18px;left:50%;background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transform:translate(-50%,-12px)}
-.toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .35s,transform .45s cubic-bezier(.34,1.4,.64,1)}
-.toast.ok{background:var(--sage)}
-
-/* ===== هوية مكتب السلطان ===== */
-:root{--bg:#fffaf0;--ink:#141414;--muted:#7a7468;--sage:#d4a017;--sage2:#f5c400;--soft:#fff6d6;--sand:#fff3c4;--warm:#b8860b;--danger:#d9534f;--ok:#2e9e6a;--line:#eee6cf;--sun:#f5c400}
-header{background:#141414;color:#fff;border-bottom:3px solid #f5c400;border-radius:0 0 26px 26px;box-shadow:0 10px 28px rgba(20,20,20,.28)}
-header h1{color:#f5c400}
-.btn{background:linear-gradient(120deg,#d4a017,#f5c400);color:#141414;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--sage),var(--sage2));color:#141414;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
 .btn.danger{background:var(--danger);color:#fff}
 .btn.grey{background:#8a8f96;color:#fff}
-.ghostBtn{color:#f5c400;border-color:#f5c400}
-
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.small{padding:6px 12px;font-size:12.5px;border-radius:999px}
+.btn.full{width:100%}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;cursor:pointer}
+.item:hover{border-color:var(--sage2)}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.earnPill{background:var(--sand);color:var(--warm);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:24px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.tag.new{background:var(--sand);color:var(--warm)}
+.tag.accepted{background:#e0f2fe;color:#0369a1}
+.tag.out{background:#f3e8ff;color:#7e22ce}
+.tag.delivered{background:#dcfce7;color:#15803d}
+.tag.cancelled{background:#fee2e2;color:var(--danger)}
+.seg{display:flex;gap:6px;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{flex:1;min-width:65px;border:0;background:transparent;padding:7px 10px;border-radius:999px;color:var(--muted);font-weight:700;cursor:pointer}
+.seg button.active{background:#fff;color:var(--warm);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.toast{position:fixed;top:18px;left:50%;background:#141414;color:#fff;padding:12px 22px;border-radius:999px;z-index:100;box-shadow:0 10px 25px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,-12px);transition:all .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border:1px solid var(--sage2);color:var(--sage2)}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:90}
+#panel .sheet{background:#fff;border-radius:24px;width:100%;max-width:700px;max-height:90vh;overflow:auto;padding:24px}
+.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.pcard{background:linear-gradient(160deg,var(--soft),#fff);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.pcard b{display:block;font-size:22px;color:var(--warm);margin:4px 0}
+.closeBtn{background:var(--soft);border:0;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast"></div>
 
-<!-- تسجيل دخول الأدمن -->
-<section id="loginView" class="login hidden">
+<section id="loginView" class="hidden" style="max-width:380px;margin:80px auto;padding:0 16px">
   <div class="card">
-    <h3>دخول الإدارة</h3>
+    <h3>دخول إدارة مكتب السلطان</h3>
     <form id="loginForm">
-      <input id="lPhone" type="tel" placeholder="رقم التليفون" required>
-      <input id="lPass" type="password" placeholder="الباسورد" required>
+      <input id="lPhone" type="tel" placeholder="رقم الهاتف" required>
+      <input id="lPass" type="password" placeholder="كلمة المرور" required>
       <button class="btn full" type="submit">دخول</button>
     </form>
   </div>
 </section>
 
-<!-- لوحة الإدارة -->
 <section id="adminView" class="hidden">
   <header>
-    <div><h1>🌿 لوحة الإدارة</h1><small>التوصيل</small></div>
+    <div><h1>🌿 مكتب السلطان</h1><small>لوحة التحكم والإدارة</small></div>
     <button class="ghostBtn" id="logoutBtn">خروج</button>
   </header>
 
   <div class="wrap">
     <div class="card stats">
-      <div class="stat"><span>عدد المندوبين</span><b id="stAgents">0</b></div>
-      <div class="stat"><span>طلبات مستنية مندوب</span><b id="stOpen">0</b></div>
-      <div class="stat"><span>طلبات مكتملة</span><b id="stDone">0</b></div>
-      <div class="stat warm"><span>أرباحك (ثلث أجرة التوصيل)</span><b id="stEarn">0 جنيه</b></div>
+      <div class="stat"><span>المناديب المتاحون الآن</span><b id="stAgents">0</b></div>
+      <div class="stat"><span>طلبات جديدة بانتظار كابتن</span><b id="stOpen">0</b></div>
+      <div class="stat"><span>إجمالي الطلبات المسلّمة</span><b id="stDone">0</b></div>
+      <div class="stat"><span>أرباح الإدارة الصافية</span><b id="stEarn">0 جنيه</b></div>
     </div>
 
     <div class="card">
-      <h3>المناديب يوم بيوم</h3>
+      <h3>
+        <span>📦 كل الطلبات والعمليات</span>
+        <span class="muted" id="orderCountLabel" style="font-size:13px"></span>
+      </h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <input id="orderSearch" placeholder="🔍 بحث بالاسم أو الهاتف أو الأصناف أو المندوب" style="flex:2;min-width:200px;margin:0">
+        <select id="statusFilter" style="flex:1;min-width:140px;margin:0">
+          <option value="all">كل الحالات</option>
+          <option value="new">جديد (بانتظار كابتن)</option>
+          <option value="accepted">تم القبول</option>
+          <option value="out">في الطريق</option>
+          <option value="delivered">تم التسليم</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn small" data-export="orders">📥 تصدير الطلبات (Excel)</button>
+        <button class="btn grey small" data-export="payments">📥 تصدير الدفعات</button>
+        <button class="btn small" data-export="backup">💾 نسخة احتياطية</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>العميل</th><th>الأصناف</th><th>العنوان</th><th>الأجرة</th><th>المندوب</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+      <p id="noOrders" class="empty hidden">لا توجد طلبات تطابق البحث</p>
+    </div>
+
+    <div class="card">
+      <h3>أداء المناديب يوم بيوم</h3>
       <div class="seg">
         <button data-drange="7" class="active">آخر 7 أيام</button>
         <button data-drange="30">آخر 30 يوم</button>
@@ -171,102 +138,75 @@ header h1{color:#f5c400}
       <h3>تقرير الأسبوع</h3>
       <div class="seg">
         <button data-rweek="this" class="active">هذا الأسبوع</button>
-        <button data-rweek="prev">الأسبوع اللي فات</button>
+        <button data-rweek="prev">الأسبوع الماضي</button>
       </div>
-      <pre id="reportText" style="white-space:pre-wrap;font-family:Tahoma,Arial,sans-serif;line-height:2;background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px"></pre>
+      <pre id="reportText" style="white-space:pre-wrap;font-family:Tahoma,Arial,sans-serif;line-height:2;background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px"></pre>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" data-share="1">ابعته على واتساب</button>
-        <button class="btn grey" data-copy="1">انسخ التقرير</button>
+        <button class="btn wa" data-share="1">💬 إرسال التقرير عبر واتساب</button>
+        <button class="btn grey" data-copy="1">📋 نسخ التقرير</button>
       </div>
-    </div>
-
-    <div class="card">
-      <h3>كوبونات الخصم</h3>
-      <form id="couponForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <input id="cCode" placeholder="الكود، مثال: SULTAN10" style="flex:2;min-width:150px;margin:0">
-        <input id="cAmount" type="number" min="1" placeholder="الخصم بالجنيه" style="flex:1;min-width:110px;margin:0">
-        <button class="btn small" type="submit">أضف الكود</button>
-      </form>
-      <p class="muted" style="margin-bottom:10px">الخصم بيتطبّق على أجرة التوصيل، ومنها بيتقسم نصيبك ونصيب المندوب.</p>
-      <div id="couponList" class="list"></div>
-    </div>
-
-    <div class="card">
-      <h3>أكتر العملاء (الشهر ده)</h3>
-      <div id="topCust" class="list"></div>
-    </div>
-
-    <div class="card">
-      <h3>المطاعم</h3>
-      <form id="restAddForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <input id="rsName" placeholder="اسم المطعم" style="flex:2;min-width:140px;margin:0">
-        <input id="rsPhone" type="tel" placeholder="رقم التليفون" style="flex:1;min-width:120px;margin:0">
-        <input id="rsPass" type="password" placeholder="باسورد (6 على الأقل)" minlength="6" style="flex:1;min-width:140px;margin:0">
-        <button class="btn small" type="submit">إضافة المطعم</button>
-      </form>
-      <div id="restList" class="list"></div>
     </div>
 
     <div class="grid2">
       <div class="card">
-        <h3>إضافة مندوب</h3>
+        <h3>إضافة كابتن توصيل</h3>
         <form id="agentForm">
-          <input id="aName" placeholder="اسم المندوب" required>
-          <input id="aPhone" type="tel" placeholder="رقم التليفون" required>
-          <input id="aPass" type="password" placeholder="باسورد مؤقت (6 حروف أو أرقام على الأقل)" required minlength="6">
-          <button class="btn full" type="submit">إضافة المندوب</button>
+          <input id="aName" placeholder="اسم المندوب بالكامل" required>
+          <input id="aPhone" type="tel" placeholder="رقم الهاتف" required>
+          <input id="aPass" type="password" placeholder="كلمة المرور المؤقتة (6 خانات على الأقل)" required minlength="6">
+          <button class="btn full" type="submit">إضافة الكابتن</button>
         </form>
-        <p class="muted" style="margin-top:12px">بعد الإضافة سلّم المندوب الرقم والباسورد، وهو يدخل من نفس الرابط.</p>
+        <h4 style="margin:18px 0 10px;font-size:14.5px">المناديب المسجلين (اضغط على الاسم لتفاصيل الحساب)</h4>
+        <div id="agentList" class="list"></div>
       </div>
 
       <div class="card">
-        <h3>المندوبين <span class="muted">(اضغط على أي مندوب عشان تشوف تفاصيله)</span></h3>
-        <div id="agentList" class="list"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>إضافة أوردر (من التليفون)</h3>
-      <form id="orderForm" class="grid2">
-        <div>
+        <h3>تسجيل أوردر تليفوني</h3>
+        <form id="orderForm">
           <input id="oName" placeholder="اسم العميل" required>
-          <input id="oPhone" type="tel" placeholder="رقم العميل" required>
-          <input id="oAddress" placeholder="العنوان بالتفصيل" required>
-        </div>
-        <div>
-          <textarea id="oItems" placeholder="الأصناف، مثال: عيش 5، لبن، فراخ" required></textarea>
-          <input id="oBudget" type="number" min="0" placeholder="ميزانية تقريبية (جنيه)">
-          <input id="oFee" type="number" min="0" placeholder="أجرة التوصيل (جنيه)" required>
-        </div>
-        <div style="grid-column:1/-1"><button class="btn" type="submit">إرسال الأوردر للمندوبين</button></div>
-      </form>
-    </div>
-
-    <div class="card">
-      <h3>كل الطلبات</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn small" data-export="orders">📥 تصدير الطلبات (Excel)</button><button class="btn grey small" data-export="payments">📥 تصدير الدفعات (Excel)</button><button class="btn small" data-export="backup">💾 نسخة احتياطية</button></div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr><th>العميل</th><th>الأصناف</th><th>العنوان</th><th>الأجرة</th><th>المندوب</th><th>الحالة</th><th></th></tr>
-          </thead>
-          <tbody id="orderRows"></tbody>
-        </table>
+          <input id="oPhone" type="tel" placeholder="رقم هاتف العميل" required>
+          <input id="oAddress" placeholder="عنوان التوصيل بالتفصيل" required>
+          <textarea id="oItems" placeholder="الأصناف والملاحظات" required></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input id="oBudget" type="number" min="0" placeholder="ميزانية تقريبية">
+            <input id="oFee" type="number" min="0" placeholder="أجرة التوصيل" value="30" required>
+          </div>
+          <button class="btn full" type="submit">تعميم الأوردر على المناديب 🛵</button>
+        </form>
       </div>
-      <p id="noOrders" class="empty hidden">مفيش طلبات لسه</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>كوبونات الخصم</h3>
+        <form id="couponForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <input id="cCode" placeholder="الكود (مثال: SULTAN)" style="flex:2;min-width:140px;margin:0">
+          <input id="cAmount" type="number" min="1" placeholder="الخصم (جنيه)" style="flex:1;min-width:100px;margin:0">
+          <button class="btn small" type="submit">إضافة</button>
+        </form>
+        <div id="couponList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h3>المطاعم الشريكة</h3>
+        <form id="restAddForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <input id="rsName" placeholder="اسم المطعم" style="flex:2;min-width:130px;margin:0">
+          <input id="rsPhone" type="tel" placeholder="رقم الهاتف" style="flex:1;min-width:110px;margin:0">
+          <input id="rsPass" type="password" placeholder="كلمة المرور" minlength="6" style="flex:1;min-width:120px;margin:0">
+          <button class="btn small" type="submit">إضافة المطعم</button>
+        </form>
+        <div id="restList" class="list"></div>
+      </div>
     </div>
   </div>
 
-  <!-- صفحة المندوب -->
-  <div id="panel" class="hidden">
-    <div class="sheet" id="sheet"></div>
-  </div>
+  <div id="panel" class="hidden"><div class="sheet" id="sheet"></div></div>
 </section>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { initializeAuth, browserSessionPersistence, inMemoryPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection, addDoc, query, where, onSnapshot, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, addDoc, query, where, onSnapshot, updateDoc, serverTimestamp, orderBy, limit, getAggregateFromServer, sum, count } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC3jlhf1gZKRj-mn2a-Gb6VvARouFvvL7A",
@@ -278,33 +218,35 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-// جلسة الأدمن منفصلة عن جلسة التطبيق (تفضل لحد ما تقفل التبويب)
 const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 const db = getFirestore(app);
-// تطبيق تاني عشان إضافة المندوب ماتسجلش الأدمن خروج
 const secApp = initializeApp(firebaseConfig, 'secondary');
 const secAuth = initializeAuth(secApp, { persistence: inMemoryPersistence });
 
 const AGENT_SHARE = 2 / 3;
 const ADMIN_SHARE = 1 / 3;
-// نصيب الإدارة من الطلب: التلت ناقص أي خصم الإدارة اتحمّلته (كود الترحيب)
+const STATUS = { new:'جديد', accepted:'مقبول', out:'في الطريق', delivered:'تم التسليم', cancelled:'ملغي' };
+const PERIOD_LABEL = { day:'اليوم', week:'الأسبوع', month:'الشهر', all:'الكل' };
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+
 const discountOf = o => (o.adminDiscount || 0) + (o.couponDiscount || 0);
 const adminCut = o => (o.deliveryFee || 0) * ADMIN_SHARE - discountOf(o);
 const payNow = o => (o.deliveryFee || 0) - discountOf(o);
-const discountLabel = o => {
-  if (o.adminDiscount) return `🎁 كود ترحيب: خصم ${o.adminDiscount} جنيه`;
-  if (o.couponDiscount) return `🏷️ كود ${esc(o.couponCode)}: خصم ${o.couponDiscount} جنيه`;
-  if (o.couponCode) return `🏷️ كود ${esc(o.couponCode)} (قبل التحديث)`;
-  return '';
-};
-const STATUS = { new:'جديد', accepted:'مقبول', out:'خرج للتوصيل', delivered:'تم التسليم', cancelled:'ملغي' };
-const PERIOD_LABEL = { day:'اليوم', week:'الأسبوع', month:'الشهر', all:'الكل' };
 
 let agents = [], orders = [], payments = [], coupons = [], restaurants = [], unsubs = [];
-let selectedId = null, period = 'all';
+let totals = { cnt: 0, fee: 0, disc: 0 };
+let aggByAgent = {};
+let selectedId = null, dailyRange = 7, reportWeek = 'this';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const emailOf = phone => phone.replace(/\D/g,'') + '@delivery.app';
+const emailOf = phone => phone.replace(/\D/g, '') + '@delivery.app';
+const doneTime = o => o.deliveredAt?.toMillis?.() ?? o.createdAt?.toMillis?.() ?? 0;
+
+function waLink(phone, msg) {
+  let clean = String(phone || '').replace(/\D/g, '');
+  if (clean.startsWith('0')) clean = '2' + clean;
+  return `https://wa.me/${clean}?text=${encodeURIComponent(msg || '')}`;
+}
 
 function toast(msg, cls = '') {
   const t = $('toast');
@@ -314,59 +256,26 @@ function toast(msg, cls = '') {
   t._h = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-function friendly(err) {
-  const c = err.code || '';
-  if (c.includes('email-already-in-use')) return 'الرقم ده متسجل قبل كده';
-  if (c.includes('weak-password')) return 'الباسورد لازم 6 حروف أو أرقام على الأقل';
-  if (c.includes('invalid-email')) return 'رقم التليفون مش صحيح';
-  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return 'الرقم أو الباسورد غلط';
-  return 'حصلت مشكلة، حاول تاني';
-}
-
-// ===== وقت التسليم والفترات =====
-// وقت التسليم: deliveredAt لو موجود، وإلا وقت إنشاء الطلب
-const doneTime = o => o.deliveredAt?.toMillis?.() ?? o.createdAt?.toMillis?.() ?? 0;
-
 function periodStart(p) {
   const n = new Date();
   const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   if (p === 'day') return today.getTime();
   if (p === 'week') {
     const d = new Date(today);
-    d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); // الأسبوع بيبدأ السبت
+    d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
     return d.getTime();
   }
   if (p === 'month') return new Date(n.getFullYear(), n.getMonth(), 1).getTime();
   return 0;
 }
 
-function summarize(list, p) {
-  const from = periodStart(p);
-  const inPeriod = list.filter(o => doneTime(o) >= from);
-  return {
-    count: inPeriod.length,
-    earn: inPeriod.reduce((s, o) => s + (o.deliveryFee || 0) * AGENT_SHARE, 0)
-  };
-}
-
-const agentDone = id => orders.filter(o => o.status === 'delivered' && o.agentId === id);
-const agentEarnAll = id => summarize(agentDone(id), 'all').earn;
-const agentRating = id => {
-  const r = orders.filter(o => o.agentId === id && o.rating);
-  return r.length ? { avg: (r.reduce((s, o) => s + o.rating, 0) / r.length).toFixed(1), n: r.length } : null;
-};
-
 // ===== الدخول =====
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
-  const phone = $('lPhone').value.replace(/\D/g, '');
   try {
-    await signInWithEmailAndPassword(auth, emailOf(phone), $('lPass').value);
-  } catch (err) {
-    toast(friendly(err));
-  }
+    await signInWithEmailAndPassword(auth, emailOf($('lPhone').value.replace(/\D/g, '')), $('lPass').value);
+  } catch { toast('بيانات الدخول غير صحيحة'); }
 };
-
 $('logoutBtn').onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, async user => {
@@ -374,7 +283,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) { $('adminView').classList.add('hidden'); $('loginView').classList.remove('hidden'); return; }
   const snap = await getDoc(doc(db, 'users', user.uid));
   if (!snap.exists() || snap.data().role !== 'admin') {
-    toast('الحساب ده مش حساب إدارة');
+    toast('هذا الحساب ليس له صلاحيات إدارة');
     await signOut(auth);
     return;
   }
@@ -385,7 +294,7 @@ onAuthStateChanged(auth, async user => {
 
 // ===== البيانات =====
 function start() {
-  if (!window._tick) window._tick = setInterval(renderOrders, 60000);
+  if (!window._tick) window._tick = setInterval(() => { renderOrders(); }, 60000);
   unsubs.push(onSnapshot(query(collection(db, 'users'), where('role', '==', 'agent')), snap => {
     agents = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderAgents(); renderStats(); renderPanel();
@@ -402,64 +311,134 @@ function start() {
     payments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderPanel();
   }));
-  unsubs.push(onSnapshot(collection(db, 'orders'), snap => {
-    orders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => doneTime(b) - doneTime(a));
+  unsubs.push(onSnapshot(query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(150)), snap => {
+    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderOrders(); renderAgents(); renderStats(); renderPanel();
-  }));
+  }, err => { $('orderRows').innerHTML = `<tr><td colspan="7" class="empty">تعذر تحميل الطلبات: ${esc(err.message)}</td></tr>`; }));
+  refreshTotals();
+}
+
+// إجماليات دقيقة من السيرفر لكل الطلبات المسلّمة (بدون تحميل كل الطلبات)
+async function refreshTotals() {
+  try {
+    const r = await getAggregateFromServer(query(collection(db, 'orders'), where('status', '==', 'delivered')), {
+      cnt: count(), fee: sum('deliveryFee'), disc: sum('adminDiscount'), cdisc: sum('couponDiscount')
+    });
+    const d = r.data();
+    totals = { cnt: d.cnt || 0, fee: d.fee || 0, disc: (d.disc || 0) + (d.cdisc || 0) };
+  } catch (e) {
+    const done = orders.filter(o => o.status === 'delivered');
+    totals = { cnt: done.length, fee: done.reduce((s, o) => s + (o.deliveryFee || 0), 0), disc: done.reduce((s, o) => s + discountOf(o), 0) };
+  }
+  renderStats();
+}
+
+// إجماليات مندوب من السيرفر
+async function loadAgentAgg(id) {
+  try {
+    const r = await getAggregateFromServer(query(collection(db, 'orders'), where('agentId', '==', id), where('status', '==', 'delivered')), {
+      cnt: count(), fee: sum('deliveryFee'), disc: sum('adminDiscount'), cdisc: sum('couponDiscount')
+    });
+    const d = r.data();
+    aggByAgent[id] = { cnt: d.cnt || 0, fee: d.fee || 0, disc: (d.disc || 0) + (d.cdisc || 0) };
+  } catch {
+    const done = orders.filter(o => o.agentId === id && o.status === 'delivered');
+    aggByAgent[id] = { cnt: done.length, fee: done.reduce((s, o) => s + (o.deliveryFee || 0), 0), disc: done.reduce((s, o) => s + discountOf(o), 0) };
+  }
+}
+
+function accountOf(id) {
+  const a = aggByAgent[id] || { cnt: 0, fee: 0, disc: 0 };
+  const owed = a.fee * ADMIN_SHARE - a.disc;
+  const paid = payments.filter(p => p.agentId === id).reduce((s, p) => s + (p.amount || 0), 0);
+  return { owed: Math.round(owed), paid: Math.round(paid), balance: Math.round(owed - paid), cnt: a.cnt, earn: Math.round(a.fee * AGENT_SHARE) };
 }
 
 function renderStats() {
-  $('stAgents').textContent = agents.length;
+  $('stAgents').textContent = agents.filter(a => a.available !== false).length + ' متاح';
   $('stOpen').textContent = orders.filter(o => o.status === 'new').length;
-  const done = orders.filter(o => o.status === 'delivered');
-  $('stDone').textContent = done.length;
-  const adminEarn = done.reduce((s, o) => s + adminCut(o), 0);
-  $('stEarn').textContent = Math.round(adminEarn) + ' جنيه';
+  $('stDone').textContent = totals.cnt;
+  $('stEarn').textContent = Math.round(totals.fee * ADMIN_SHARE - totals.disc) + ' جنيه';
   renderReport();
   renderDaily();
-  renderTopCustomers();
 }
 
 function renderAgents() {
   $('agentList').innerHTML = agents.length
-    ? agents.map((a, i) => `
-      <div class="item" data-open="${a.id}" style="animation-delay:${i * .06}s">
-        <div>
-          <b>${a.available !== false ? '🟢' : '⚪'} ${esc(a.name)}</b>
-          <div class="muted">📞 ${esc(a.phone)}${agentRating(a.id) ? ` · ⭐ ${agentRating(a.id).avg} (${agentRating(a.id).n} تقييم)` : ''}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px">
-          <span class="earnPill">${Math.round(agentEarnAll(a.id))} جنيه</span>
+    ? agents.map(a => {
+        const acc = aggByAgent[a.id] ? accountOf(a.id) : null;
+        return `
+      <div class="item" data-open="${a.id}">
+        <div><b>${a.available !== false ? '🟢' : '⚪'} ${esc(a.name)}</b><div class="muted">📞 ${esc(a.phone)}</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          ${acc ? `<span class="earnPill">${acc.earn} ج</span>` : ''}
           <button class="btn danger small" data-del="${a.id}">إيقاف</button>
         </div>
-      </div>`).join('')
-    : '<p class="empty">مفيش مندوبين لسه</p>';
+      </div>`;
+      }).join('')
+    : '<p class="empty">لا يوجد مناديب مسجلين</p>';
+}
+
+function lateTag(o) {
+  const now = Date.now();
+  let since = null, lim = 0;
+  if (o.status === 'accepted') { since = o.acceptedAt?.toMillis?.() ?? o.createdAt?.toMillis?.(); lim = 30; }
+  if (o.status === 'out') { since = o.outAt?.toMillis?.() ?? o.acceptedAt?.toMillis?.(); lim = 45; }
+  if (!since) return '';
+  const m = Math.round((now - since) / 60000);
+  return m >= lim ? `<div class="tag" style="background:#fee2e2;color:#b91c1c;margin-top:4px">⏰ متأخر ${m} دقيقة</div>` : '';
 }
 
 function renderOrders() {
-  $('noOrders').classList.toggle('hidden', orders.length > 0);
-  $('orderRows').innerHTML = orders.map((o, i) => `
-    <tr style="animation-delay:${Math.min(i, 12) * .04}s">
-      <td>${o.restaurantName ? `<div class="muted" style="color:#b8860b">🍽️ ${esc(o.restaurantName)}</div>` : ''}${esc(o.customerName)}<div class="muted">${esc(o.customerPhone)}</div>${o.issue ? `<div style="margin-top:6px;background:#fff3c4;color:#8a5a00;padding:4px 10px;border-radius:10px;font-size:12px;display:inline-block">⚠️ ${esc(o.issue)}</div>` : ''}</td>
+  const q = ($('orderSearch')?.value || '').trim().toLowerCase();
+  const st = $('statusFilter')?.value || 'all';
+  const list = orders.filter(o => {
+    if (st !== 'all' && o.status !== st) return false;
+    if (!q) return true;
+    return (o.customerName || '').toLowerCase().includes(q) || (o.customerPhone || '').includes(q)
+      || (o.items || '').toLowerCase().includes(q) || (o.agentName || '').toLowerCase().includes(q);
+  });
+  $('orderCountLabel').textContent = `(المعروض: ${list.length} طلب)`;
+  $('noOrders').classList.toggle('hidden', list.length > 0);
+  $('orderRows').innerHTML = list.map(o => `
+    <tr>
+      <td>
+        ${o.restaurantName ? `<div class="muted" style="color:var(--warm)">🍽️ ${esc(o.restaurantName)}</div>` : ''}
+        <b>${esc(o.customerName)}</b>
+        <div class="muted">📞 ${esc(o.customerPhone)}</div>
+        <a class="btn wa small" style="margin-top:4px" target="_blank" href="${waLink(o.customerPhone, `مرحباً أستاذ ${o.customerName}، معك إدارة مكتب السلطان بخصوص طلبك`)}">💬 واتساب</a>
+      </td>
       <td>${esc(o.items)}</td>
       <td>${esc(o.address)}</td>
-      <td><b>${payNow(o)} جنيه</b>${discountLabel(o) ? `<div class="muted" style="color:#b8860b">${discountLabel(o)}</div><div class="muted">أصل التوصيل ${o.deliveryFee} جنيه</div>` : ''}${o.goodsPrice != null ? `<div class="muted">أصناف: ${o.goodsPrice} جنيه</div>` : ''}</td>
-      <td>${esc(o.agentName || '—')}</td>
+      <td>
+        <b>${payNow(o)} ج</b>
+        ${discountOf(o) ? `<div class="muted" style="color:var(--warm)">أصل ${o.deliveryFee} - خصم ${discountOf(o)} من الإدارة</div>` : ''}
+        ${o.goodsPrice != null ? `<div class="muted">أصناف: ${o.goodsPrice} ج</div>` : ''}
+      </td>
+      <td>
+        ${esc(o.agentName || '—')}
+        ${o.agentPhone ? `<div class="muted">📞 ${esc(o.agentPhone)}</div>` : ''}
+      </td>
       <td>
         <span class="tag ${o.status}">${STATUS[o.status]}</span>
         ${lateTag(o)}
         ${o.status === 'cancelled' && o.cancelReason ? `<div class="muted">السبب: ${esc(o.cancelReason)}</div>` : ''}
-        ${o.adminNote ? `<div class="muted" style="color:#b8860b">📝 ${esc(o.adminNote)}</div>` : ''}
+        ${o.adminNote ? `<div class="muted" style="color:var(--warm)">📝 ${esc(o.adminNote)}</div>` : ''}
+        ${o.issue ? `<div class="muted" style="color:var(--danger)">⚠️ ${esc(o.issue)}</div>` : ''}
       </td>
       <td>
-        ${o.issue ? `<button class="btn small" data-resolve="${o.id}">تم الحل</button>` : ''}
-        ${o.status === 'new' || o.status === 'accepted' ? `<button class="btn danger small" data-cancel="${o.id}">إلغاء</button>` : ''}
-        <button class="btn grey small" data-note="${o.id}">📝 ملاحظة</button>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${o.issue ? `<button class="btn small" data-resolve="${o.id}">تم الحل</button>` : ''}
+          ${o.status === 'accepted' || o.status === 'out' ? `<button class="btn grey small" data-unassign="${o.id}">سحب الطلب</button>` : ''}
+          ${o.status === 'new' || o.status === 'accepted' ? `<button class="btn danger small" data-cancel="${o.id}">إلغاء</button>` : ''}
+          <button class="btn grey small" data-note="${o.id}">📝 ملاحظة</button>
+        </div>
       </td>
     </tr>`).join('');
 }
+$('orderSearch').addEventListener('input', renderOrders);
+$('statusFilter').addEventListener('change', renderOrders);
 
-// ===== المطاعم =====
 function renderRestaurants() {
   $('restList').innerHTML = restaurants.length
     ? restaurants.map(r => `
@@ -467,39 +446,9 @@ function renderRestaurants() {
         <div><b>🍽️ ${esc(r.name)}</b><div class="muted">📞 ${esc(r.phone)}</div></div>
         <button class="btn danger small" data-rstop="${r.id}">إيقاف</button>
       </div>`).join('')
-    : '<p class="empty">مفيش مطاعم لسه</p>';
+    : '<p class="empty">لا توجد مطاعم مسجلة</p>';
 }
 
-$('restAddForm').onsubmit = async e => {
-  e.preventDefault();
-  const name = $('rsName').value.trim();
-  const phone = $('rsPhone').value.replace(/\D/g, '');
-  const pass = $('rsPass').value;
-  if (!name) return toast('اكتب اسم المطعم');
-  if (phone.length < 10) return toast('اكتب رقم تليفون صحيح');
-  try {
-    let uid;
-    try {
-      const cred = await createUserWithEmailAndPassword(secAuth, emailOf(phone), pass);
-      uid = cred.user.uid;
-      await signOut(secAuth);
-    } catch (err) {
-      if (!String(err.code).includes('email-already-in-use')) throw err;
-      const found = (await getDocs(query(collection(db, 'users'), where('phone', '==', phone)))).docs[0];
-      if (!found || found.data().role !== 'disabled') return toast('الرقم ده متسجل قبل كده');
-      await updateDoc(doc(db, 'users', found.id), { name, role: 'restaurant' });
-      e.target.reset();
-      return toast('اتفعّل حساب المطعم تاني ✅', 'ok');
-    }
-    await setDoc(doc(db, 'users', uid), { name, phone, role: 'restaurant', createdAt: serverTimestamp() });
-    e.target.reset();
-    toast('تم إضافة المطعم ✅', 'ok');
-  } catch (err) {
-    toast(friendly(err));
-  }
-};
-
-// ===== الكوبونات =====
 function renderCoupons() {
   $('couponList').innerHTML = coupons.length
     ? coupons.map(c => `
@@ -507,325 +456,189 @@ function renderCoupons() {
         <div><b>${esc(c.code)}</b><div class="muted">خصم ${c.amount} جنيه من أجرة التوصيل</div></div>
         <button class="btn small ${c.active ? '' : 'grey'}" data-ctoggle="${c.id}">${c.active ? 'مفعّل ✅' : 'موقوف'}</button>
       </div>`).join('')
-    : '<p class="empty">مفيش كوبونات لسه</p>';
+    : '<p class="empty">لا توجد كوبونات</p>';
 }
 
-$('couponForm').onsubmit = async e => {
-  e.preventDefault();
-  const code = $('cCode').value.trim().toUpperCase().replace(/\s+/g, '');
-  const amount = Number($('cAmount').value);
-  if (!code) return toast('اكتب الكود');
-  if (!amount || amount <= 0) return toast('اكتب قيمة خصم صحيحة');
-  if (coupons.some(c => c.code === code)) return toast('الكود ده موجود قبل كده');
-  await addDoc(collection(db, 'coupons'), { code, amount, active: true, createdAt: serverTimestamp() });
-  e.target.reset();
-  toast('الكود اتضاف ✅', 'ok');
-};
-
-// ===== أكتر العملاء =====
-function renderTopCustomers() {
-  const from = periodStart('month');
-  const map = {};
-  orders.filter(o => o.status === 'delivered' && doneTime(o) >= from).forEach(o => {
-    const k = o.customerPhone || o.customerName;
-    if (!map[k]) map[k] = { name: o.customerName, phone: o.customerPhone, count: 0 };
-    map[k].count++;
-  });
-  const top = Object.values(map).sort((a, b) => b.count - a.count).slice(0, 5);
-  $('topCust').innerHTML = top.length
-    ? top.map((c, i) => `
-      <div class="item">
-        <div><b>${i + 1}. ${esc(c.name)}</b><div class="muted">📞 ${esc(c.phone)}</div></div>
-        <span class="earnPill">${c.count} طلب</span>
-      </div>`).join('')
-    : '<p class="empty">مفيش طلبات مكتملة الشهر ده</p>';
-}
-
-// ===== النسخة الاحتياطية =====
-function exportBackup() {
-  const fix = v => (v && typeof v === 'object' && v.toMillis) ? v.toMillis() : v;
-  const clean = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fix(v)]));
-  const data = {
-    exportedAt: new Date().toISOString(),
-    agents: agents.map(a => ({ id: a.id, name: a.name, phone: a.phone, available: a.available !== false })),
-    orders: orders.map(clean),
-    payments: payments.map(clean),
-    coupons: coupons.map(clean)
-  };
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  a.download = 'نسخة-احتياطية-' + new Date().toISOString().slice(0, 10) + '.json';
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
-// ===== تنبيه التأخير =====
-const LATE_ACCEPT_MIN = 30; // مقبول ولسه مخرجش للتوصيل
-const LATE_OUT_MIN = 45;    // خرج للتوصيل ولسه متسلمش
-function lateTag(o) {
-  const now = Date.now();
-  let since = null, limit = 0;
-  if (o.status === 'accepted') { since = o.acceptedAt?.toMillis?.() ?? o.createdAt?.toMillis?.(); limit = LATE_ACCEPT_MIN; }
-  if (o.status === 'out') { since = o.outAt?.toMillis?.() ?? o.acceptedAt?.toMillis?.(); limit = LATE_OUT_MIN; }
-  if (!since) return '';
-  const m = Math.round((now - since) / 60000);
-  return m >= limit
-    ? `<div class="tag" style="background:#ffe1de;color:#b42318;margin-top:6px;display:inline-block">⏰ متأخر ${m} د</div>`
-    : '';
-}
-
-// ===== التصدير و متوسط وقت التوصيل =====
-const csvEsc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-const tsStr = ms => ms ? new Date(ms).toLocaleString('ar-EG') : '';
-
-function downloadCsv(name, rows) {
-  const csv = '\uFEFF' + rows.map(r => r.map(csvEsc).join(',')).join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
-function exportOrders() {
-  const head = ['التاريخ','العميل','الهاتف','الأصناف','العنوان','الميزانية','الحالة','المندوب','أجرة التوصيل','نصيب المندوب','نصيب الإدارة','وقت القبول','وقت الخروج للتوصيل','وقت التسليم','التقييم','المشكلة','الخصم','الكود','سعر الأصناف'];
-  const rows = orders.map(o => [
-    tsStr(o.createdAt?.toMillis?.()), o.customerName, o.customerPhone, o.items, o.address, o.budget,
-    STATUS[o.status], o.agentName || '', o.deliveryFee || 0,
-    Math.round((o.deliveryFee || 0) * AGENT_SHARE), Math.round(adminCut(o)),
-    tsStr(o.acceptedAt?.toMillis?.()), tsStr(o.outAt?.toMillis?.()), tsStr(o.deliveredAt?.toMillis?.()),
-    o.rating || '', o.issue || '', discountOf(o), o.couponCode || o.welcomeCode || '', o.goodsPrice ?? ''
-  ]);
-  downloadCsv('الطلبات.csv', [head, ...rows]);
-}
-
-function exportPayments() {
-  const head = ['التاريخ','المندوب','المبلغ','النوع','ملاحظة'];
-  const nameOf = id => agents.find(a => a.id === id)?.name || orders.find(o => o.agentId === id)?.agentName || '—';
-  const rows = payments.map(p => [tsStr(p.createdAt?.toMillis?.()), nameOf(p.agentId), p.amount, p.kind === 'zero' ? 'تصفير' : 'دفعة', p.note || '']);
-  downloadCsv('الدفعات.csv', [head, ...rows]);
-}
-
-function avgDeliveryMin(id) {
-  const r = orders.filter(o => o.agentId === id && o.status === 'delivered' && o.acceptedAt?.toMillis && o.deliveredAt?.toMillis);
-  if (!r.length) return null;
-  return Math.round(r.reduce((s, o) => s + (o.deliveredAt.toMillis() - o.acceptedAt.toMillis()) / 60000, 0) / r.length);
-}
-
-// ===== حساب المندوب مع الإدارة =====
-function accountOf(id) {
-  const owed = orders.filter(o => o.status === 'delivered' && o.agentId === id)
-    .reduce((s, o) => s + adminCut(o), 0);
-  const paid = payments.filter(p => p.agentId === id).reduce((s, p) => s + (p.amount || 0), 0);
-  return { owed: Math.round(owed), paid: Math.round(paid), balance: Math.round(owed - paid) };
-}
-
-// ===== صفحة المندوب =====
-function openAgent(id) {
+// ===== المناديب: التفاصيل والدفعات =====
+async function openAgent(id) {
   selectedId = id;
-  period = 'all';
   $('panel').classList.remove('hidden');
+  await loadAgentAgg(id);
   renderPanel();
+  renderAgents();
 }
-
-function closeAgent() {
-  selectedId = null;
-  $('panel').classList.add('hidden');
-}
+function closeAgent() { selectedId = null; $('panel').classList.add('hidden'); }
 
 function renderPanel() {
   if (!selectedId) return;
   const a = agents.find(x => x.id === selectedId);
   if (!a) { closeAgent(); return; }
   const acc = accountOf(a.id);
-
-  const done = agentDone(a.id);
-  const active = orders.filter(o => o.agentId === a.id && (o.status === 'accepted' || o.status === 'out'));
-  const from = periodStart(period);
-  const list = (period === 'all' ? done : done.filter(o => doneTime(o) >= from));
-
-  const cards = ['day', 'week', 'month'].map(p => {
-    const s = summarize(done, p);
-    return `
-      <div class="pcard">
-        <span>${PERIOD_LABEL[p]}</span>
-        <b>${s.count}</b>
-        <small>طلب مكتمل</small>
-        <em>${Math.round(s.earn)} جنيه</em>
-      </div>`;
-  }).join('');
-
-  const seg = ['all', 'day', 'week', 'month'].map(p =>
-    `<button data-period="${p}" class="${p === period ? 'active' : ''}">${PERIOD_LABEL[p]}</button>`
-  ).join('');
-
-  const rows = list.length
-    ? list.map(o => `
-      <div class="orderRow">
-        <div>
-          <b>${esc(o.customerName)}</b>
-          <div class="muted">🛒 ${esc(o.items)}</div>
-          <div class="muted">📍 ${esc(o.address)} · ${fmtDate(doneTime(o))}</div>
-        </div>
-        <span class="earnPill">${Math.round((o.deliveryFee || 0) * AGENT_SHARE)} جنيه</span>
-      </div>`).join('')
-    : '<p class="empty">مفيش طلبات مكتملة في الفترة دي</p>';
-
   $('sheet').innerHTML = `
-    <div class="sheetHead">
-      <div>
-        <h2>${esc(a.name)}</h2>
-        <div class="muted">📞 ${esc(a.phone)} · طلبات شغالة دلوقتي: ${active.length} · متوسط التوصيل: ${avgDeliveryMin(a.id) ?? '—'} دقيقة</div>
-      </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div><h2>${esc(a.name)}</h2><div class="muted">📞 ${esc(a.phone)} · طلبات مكتملة: ${acc.cnt}</div></div>
       <button class="closeBtn" data-close>×</button>
     </div>
-
-    <div class="card" style="box-shadow:none;margin-bottom:16px;background:#fffdf7">
-      <h3 style="font-size:15px;margin-bottom:12px">حسابه مع الإدارة</h3>
+    <div class="card" style="margin-bottom:14px">
+      <h3>حسابه مع الإدارة</h3>
       <div class="periods">
         <div class="pcard"><span>المستحق عليه</span><b>${acc.owed}</b><small>جنيه</small></div>
-        <div class="pcard"><span>اللي دفعه</span><b>${acc.paid}</b><small>جنيه</small></div>
+        <div class="pcard"><span>ما تم سداده</span><b>${acc.paid}</b><small>جنيه</small></div>
         <div class="pcard"><span>المتبقي</span><b style="color:${acc.balance > 0 ? 'var(--danger)' : 'var(--ok)'}">${acc.balance}</b><small>جنيه</small></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <input id="payAmt" type="number" min="0" placeholder="المبلغ" style="flex:1;min-width:110px;margin:0">
-        <input id="payNote" placeholder="ملاحظة (اختياري)" style="flex:2;min-width:150px;margin:0">
-        <button class="btn small" data-addpay="${a.id}">سجّل دفعة</button>
-        <button class="btn grey small" data-zero="${a.id}">صفّر الحساب</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="payAmt" type="number" placeholder="المبلغ المسدد" style="flex:1;margin:0">
+        <input id="payNote" placeholder="ملاحظة (اختياري)" style="flex:2;margin:0">
+        <button class="btn small" data-addpay="${a.id}">تسجيل دفعة</button>
+        <button class="btn grey small" data-zero="${a.id}">تصفير الحساب</button>
       </div>
     </div>
-    <div class="periods">${cards}</div>
-
-    <h3 style="font-size:16px;margin-bottom:10px">الطلبات المكتملة</h3>
-    <div class="seg">${seg}</div>
-    <div>${rows}</div>
-  `;
+    <p class="muted">إجمالي أرباح المندوب من الطلبات المكتملة: <b>${acc.earn} جنيه</b></p>`;
 }
 
-function fmtDate(ms) {
-  if (!ms) return '';
-  return new Date(ms).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-}
-
-// ===== المناديب يوم بيوم =====
-let dailyRange = 7;
-const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-
+// ===== أداء يومي =====
 function renderDaily() {
-  document.querySelectorAll('[data-drange]').forEach(b => b.classList.toggle('active', Number(b.dataset.drange) === dailyRange));
-
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const days = [];
-  for (let i = dailyRange - 1; i >= 0; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i); days.push(d);
-  }
+  for (let i = dailyRange - 1; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); days.push(d); }
+  const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const keys = days.map(d => dayKey(d.getTime()));
+  document.querySelectorAll('[data-drange]').forEach(b => b.classList.toggle('active', Number(b.dataset.drange) === dailyRange));
+
   const delivered = orders.filter(o => o.status === 'delivered' && o.agentId);
-  const agentIds = [...new Set(delivered.map(o => o.agentId))];
-  const isActive = id => agents.some(x => x.id === id);
-  agentIds.sort((a, b) => Number(isActive(b)) - Number(isActive(a)));
-  const nameOf = id => agents.find(x => x.id === id)?.name || delivered.find(o => o.agentId === id)?.agentName || '—';
+  const ids = [...new Set(delivered.map(o => o.agentId))];
+  if (!ids.length) { $('dailyTable').innerHTML = '<tr><td class="empty">لا توجد طلبات مكتملة في الفترة دي</td></tr>'; return; }
 
-  if (!agentIds.length) {
-    $('dailyTable').innerHTML = '<tr><td class="empty">مفيش طلبات مكتملة لسه</td></tr>';
-    return;
-  }
-
-  const head = `<thead><tr><th>المندوب</th>${days.map(d =>
-    `<th style="text-align:center">${d.toLocaleDateString('ar-EG', { weekday: 'short', day: 'numeric', month: 'numeric' })}</th>`).join('')
-  }<th style="text-align:center">الإجمالي</th><th style="text-align:center">أرباحه</th><th style="text-align:center">نصيبك منه</th></tr></thead>`;
-
-  const rows = agentIds.map(id => {
-    let total = 0, earn = 0, mine = 0;
+  const head = `<thead><tr><th>المندوب</th>${days.map(d => `<th style="text-align:center">${d.toLocaleDateString('ar-EG', { weekday: 'short', day: 'numeric' })}</th>`).join('')}<th style="text-align:center">الإجمالي</th><th style="text-align:center">نصيب الإدارة</th></tr></thead>`;
+  const rows = ids.map(id => {
+    const name = agents.find(x => x.id === id)?.name || delivered.find(o => o.agentId === id)?.agentName || 'مندوب';
+    let total = 0;
     const cells = keys.map(k => {
-      const list = delivered.filter(o => o.agentId === id && dayKey(doneTime(o)) === k);
-      total += list.length;
-      earn += list.reduce((s, o) => s + (o.deliveryFee || 0) * AGENT_SHARE, 0);
-      mine += list.reduce((s, o) => s + adminCut(o), 0);
-      return `<td style="text-align:center">${list.length || '—'}</td>`;
+      const c = delivered.filter(o => o.agentId === id && dayKey(doneTime(o)) === k).length;
+      total += c;
+      return `<td style="text-align:center">${c || '—'}</td>`;
     }).join('');
-    return `<tr>
-      <td><b>${esc(nameOf(id))}</b>${isActive(id) ? '' : ' <span class="muted">(موقوف)</span>'}</td>
-      ${cells}
-      <td style="text-align:center"><b>${total}</b></td>
-      <td style="text-align:center">${Math.round(earn)} جنيه</td>
-      <td style="text-align:center"><b style="color:var(--warm)">${Math.round(mine)} جنيه</b></td>
-    </tr>`;
+    const cut = delivered.filter(o => o.agentId === id).reduce((s, o) => s + adminCut(o), 0);
+    return `<tr><td><b>${esc(name)}</b></td>${cells}<td style="text-align:center"><b>${total}</b></td><td style="text-align:center;color:var(--warm)"><b>${Math.round(cut)} ج</b></td></tr>`;
   }).join('');
-
   $('dailyTable').innerHTML = head + `<tbody>${rows}</tbody>`;
 }
 
 // ===== تقرير الأسبوع =====
-let reportWeek = 'this';
-const WEEK_MS = 7 * 24 * 3600 * 1000;
-
 function buildReport(which) {
   const start = periodStart('week');
   const from = which === 'prev' ? start - WEEK_MS : start;
   const to = which === 'prev' ? start : Infinity;
-  const inW = o => { const t = doneTime(o); return t >= from && t < to; };
-
-  const done = orders.filter(o => o.status === 'delivered' && inW(o));
-  const cancelled = orders.filter(o => o.status === 'cancelled' && inW(o)).length;
+  const done = orders.filter(o => o.status === 'delivered' && doneTime(o) >= from && doneTime(o) < to);
   const fees = done.reduce((s, o) => s + (o.deliveryFee || 0), 0);
-
   const byAgent = {};
   done.forEach(o => { if (o.agentId) byAgent[o.agentId] = (byAgent[o.agentId] || 0) + 1; });
   const top = Object.entries(byAgent).sort((a, b) => b[1] - a[1])[0];
   const topName = top ? (done.find(o => o.agentId === top[0])?.agentName || '—') : null;
-
-  const label = which === 'prev' ? 'الأسبوع اللي فات' : 'الأسبوع ده';
   return [
-    `📊 تقرير ${label} - مكتب السلطان`,
-    `✅ طلبات مكتملة: ${done.length}`,
-    `❌ طلبات ملغية: ${cancelled}`,
-    `🛵 إجمالي أجرة التوصيل: ${fees} جنيه`,
-    `💰 نصيبك (الثلث): ${Math.round(done.reduce((s, o) => s + adminCut(o), 0))} جنيه`,
-    `🧑‍✈️ نصيب المناديب (التلتين): ${Math.round(fees * AGENT_SHARE)} جنيه`,
-    top ? `🏆 أفضل مندوب: ${topName} (${top[1]} طلب)` : '🏆 أفضل مندوب: مفيش طلبات مكتملة'
+    `📊 تقرير ${which === 'prev' ? 'الأسبوع الماضي' : 'هذا الأسبوع'} - مكتب السلطان`,
+    `✅ الطلبات المسلّمة: ${done.length}`,
+    `❌ الطلبات الملغية: ${orders.filter(o => o.status === 'cancelled' && doneTime(o) >= from && doneTime(o) < to).length}`,
+    `🛵 إجمالي رسوم التوصيل: ${fees} جنيه`,
+    `💰 نصيب الإدارة: ${Math.round(done.reduce((s, o) => s + adminCut(o), 0))} جنيه`,
+    `🧑‍✈️ نصيب المناديب: ${Math.round(fees * AGENT_SHARE)} جنيه`,
+    topName ? `🏆 أفضل مندوب: ${topName} (${top[1]} طلب)` : '🏆 أفضل مندوب: لا توجد طلبات مكتملة'
   ].join('\n');
 }
-
 function renderReport() {
   $('reportText').textContent = buildReport(reportWeek);
   document.querySelectorAll('[data-rweek]').forEach(b => b.classList.toggle('active', b.dataset.rweek === reportWeek));
 }
 
-// ===== إضافة مندوب =====
+// ===== التصدير والنسخ الاحتياطي =====
+function downloadFile(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function csvOf(rows) {
+  const e = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  return '\uFEFF' + rows.map(r => r.map(e).join(',')).join('\r\n');
+}
+const tsStr = ms => ms ? new Date(ms).toLocaleString('ar-EG') : '';
+
+function exportOrders() {
+  const head = ['التاريخ','العميل','الهاتف','الأصناف','العنوان','الحالة','المندوب','أجرة التوصيل','الخصم','نصيب المندوب','نصيب الإدارة','وقت القبول','وقت الخروج','وقت التسليم','التقييم','المشكلة','ملاحظة الإدارة'];
+  const rows = orders.map(o => [
+    tsStr(o.createdAt?.toMillis?.()), o.customerName, o.customerPhone, o.items, o.address,
+    STATUS[o.status], o.agentName || '', o.deliveryFee || 0, discountOf(o),
+    Math.round((o.deliveryFee || 0) * AGENT_SHARE), Math.round(adminCut(o)),
+    tsStr(o.acceptedAt?.toMillis?.()), tsStr(o.outAt?.toMillis?.()), tsStr(o.deliveredAt?.toMillis?.()),
+    o.rating || '', o.issue || '', o.adminNote || ''
+  ]);
+  downloadFile('الطلبات.csv', csvOf([head, ...rows]), 'text/csv;charset=utf-8');
+}
+function exportPayments() {
+  const nameOf = id => agents.find(a => a.id === id)?.name || orders.find(o => o.agentId === id)?.agentName || '—';
+  const rows = payments.map(p => [tsStr(p.createdAt?.toMillis?.()), nameOf(p.agentId), p.amount, p.kind === 'zero' ? 'تصفير' : 'دفعة', p.note || '']);
+  downloadFile('الدفعات.csv', csvOf([['التاريخ','المندوب','المبلغ','النوع','ملاحظة'], ...rows]), 'text/csv;charset=utf-8');
+}
+function backupData() {
+  const fix = v => (v && typeof v === 'object' && v.toMillis) ? v.toMillis() : v;
+  const clean = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fix(v)]));
+  const data = {
+    exportedAt: new Date().toISOString(),
+    agents: agents.map(a => ({ id: a.id, name: a.name, phone: a.phone, available: a.available !== false })),
+    restaurants: restaurants.map(r => ({ id: r.id, name: r.name, phone: r.phone })),
+    orders: orders.map(clean),
+    payments: payments.map(clean),
+    coupons: coupons.map(clean)
+  };
+  downloadFile('نسخة-احتياطية-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(data, null, 2), 'application/json');
+  localStorage.setItem('lastBackup', new Date().toISOString());
+  toast('تم تحميل النسخة الاحتياطية ✅', 'ok');
+}
+
+// ===== الإضافة =====
 $('agentForm').onsubmit = async e => {
   e.preventDefault();
   const name = $('aName').value.trim();
   const phone = $('aPhone').value.replace(/\D/g, '');
-  const pass = $('aPass').value;
   if (phone.length < 10) return toast('اكتب رقم تليفون صحيح');
   try {
-    let cred;
-    try {
-      cred = await createUserWithEmailAndPassword(secAuth, emailOf(phone), pass);
-    } catch (err) {
-      if (!String(err.code).includes('email-already-in-use')) throw err;
-      // الرقم متسجل قبل كده: نشوف هل ده مندوب موقوف نرجّعه
-      const found = (await getDocs(query(collection(db, 'users'), where('phone', '==', phone)))).docs[0];
-      if (!found) return toast('الرقم ده متسجل قبل كده، كلّم الدعم');
-      if (found.data().role !== 'disabled') return toast('الرقم ده مستخدم لحساب تاني');
-      await updateDoc(doc(db, 'users', found.id), { name, role: 'agent' });
-      e.target.reset();
-      return toast('اتفعّل حساب المندوب تاني ✅ (بيدخل بالباسورد القديم)', 'ok');
-    }
-    // حساب جديد: نمسح أي سجل موقوف قديم بنفس الرقم
-    const old = await getDocs(query(collection(db, 'users'), where('phone', '==', phone)));
-    for (const d of old.docs) {
-      if (d.id !== cred.user.uid && d.data().role === 'disabled') await deleteDoc(doc(db, 'users', d.id));
-    }
+    const cred = await createUserWithEmailAndPassword(secAuth, emailOf(phone), $('aPass').value);
     await setDoc(doc(db, 'users', cred.user.uid), { name, phone, role: 'agent', createdAt: serverTimestamp() });
     await signOut(secAuth);
     e.target.reset();
-    toast('تم إضافة المندوب ✅', 'ok');
+    toast('تمت إضافة الكابتن ✅', 'ok');
   } catch (err) {
-    toast(friendly(err));
+    toast(String(err.code || '').includes('email-already-in-use') ? 'الرقم ده متسجل قبل كده' : 'تعذر إضافة الكابتن');
   }
 };
 
-// ===== إضافة أوردر =====
+$('restAddForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('rsName').value.trim();
+  const phone = $('rsPhone').value.replace(/\D/g, '');
+  if (phone.length < 10) return toast('اكتب رقم تليفون صحيح');
+  try {
+    const cred = await createUserWithEmailAndPassword(secAuth, emailOf(phone), $('rsPass').value);
+    await setDoc(doc(db, 'users', cred.user.uid), { name, phone, role: 'restaurant', createdAt: serverTimestamp() });
+    await signOut(secAuth);
+    e.target.reset();
+    toast('تمت إضافة المطعم ✅', 'ok');
+  } catch {
+    toast('تعذر إضافة المطعم، قد يكون الرقم مستخدماً');
+  }
+};
+
+$('couponForm').onsubmit = async e => {
+  e.preventDefault();
+  const code = $('cCode').value.trim().toUpperCase().replace(/\s+/g, '');
+  const amount = Number($('cAmount').value);
+  if (!code || !amount) return toast('يرجى ملء الحقول');
+  if (coupons.some(c => c.code === code)) return toast('الكود ده موجود قبل كده');
+  await addDoc(collection(db, 'coupons'), { code, amount, active: true, createdAt: serverTimestamp() });
+  e.target.reset();
+  toast('تمت إضافة الكود ✅', 'ok');
+};
+
 $('orderForm').onsubmit = async e => {
   e.preventDefault();
   await addDoc(collection(db, 'orders'), {
@@ -835,121 +648,104 @@ $('orderForm').onsubmit = async e => {
     items: $('oItems').value.trim(),
     address: $('oAddress').value.trim(),
     budget: Number($('oBudget').value) || 0,
-    deliveryFee: Number($('oFee').value) || 0,
+    deliveryFee: Number($('oFee').value) || 30,
     status: 'new', agentId: null, agentName: null, declinedBy: [],
     createdAt: serverTimestamp()
   });
   e.target.reset();
-  toast('تم إرسال الأوردر للمندوبين ✅', 'ok');
+  $('oFee').value = 30;
+  toast('تم تعميم الأوردر على المناديب 🚀', 'ok');
 };
 
-// ===== الإجراءات =====
+// ===== الأزرار =====
 document.addEventListener('click', async e => {
-  const del = e.target.closest('[data-del]');
-  if (del) {
-    e.stopPropagation();
-    const a = agents.find(x => x.id === del.dataset.del);
-    if (confirm(`توقف حساب المندوب ${a?.name || ''}؟ تقدر تفعّله تاني بإعادة إضافته بنفس الرقم.`)) {
-      await updateDoc(doc(db, 'users', del.dataset.del), { role: 'disabled' });
-      toast('تم إيقاف حساب المندوب');
-    }
+  const t = e.target;
+  const act = sel => t.closest(sel);
+
+  if (act('[data-drange]')) { dailyRange = Number(act('[data-drange]').dataset.drange); return renderDaily(); }
+  if (act('[data-rweek]')) { reportWeek = act('[data-rweek]').dataset.rweek; return renderReport(); }
+  if (act('[data-share]')) return window.open('https://wa.me/?text=' + encodeURIComponent(buildReport(reportWeek)), '_blank');
+  if (act('[data-copy]')) {
+    try { await navigator.clipboard.writeText(buildReport(reportWeek)); toast('تم نسخ التقرير ✅', 'ok'); }
+    catch { toast('تعذر النسخ، حاول تاني'); }
     return;
   }
-
-  const ap = e.target.closest('[data-addpay]');
-  if (ap) {
-    const amount = Number($('payAmt').value);
-    if (!amount || amount <= 0) return toast('اكتب مبلغ صحيح');
-    await addDoc(collection(db, 'payments'), {
-      agentId: ap.dataset.addpay, amount, note: $('payNote').value.trim(),
-      kind: 'payment', createdAt: serverTimestamp()
-    });
-    toast('اتسجلت الدفعة ✅', 'ok');
+  if (act('[data-export]')) {
+    const k = act('[data-export]').dataset.export;
+    if (k === 'orders') exportOrders(); else if (k === 'payments') exportPayments(); else backupData();
     return;
   }
-
-  const zr = e.target.closest('[data-zero]');
-  if (zr) {
-    const acc = accountOf(zr.dataset.zero);
-    if (acc.balance <= 0) return toast('الحساب متصفّر أصلاً');
-    if (!confirm(`تصفّر الحساب؟ هيتسجل ${acc.balance} جنيه كمدفوع.`)) return;
-    await addDoc(collection(db, 'payments'), {
-      agentId: zr.dataset.zero, amount: acc.balance, note: 'تصفير الحساب',
-      kind: 'zero', createdAt: serverTimestamp()
-    });
-    toast('الحساب اتصفّر ✅', 'ok');
-    return;
-  }
-
-  const rs = e.target.closest('[data-rstop]');
-  if (rs) {
-    if (confirm('توقف حساب المطعم؟')) await updateDoc(doc(db, 'users', rs.dataset.rstop), { role: 'disabled' });
-    return;
-  }
-
-  const ct = e.target.closest('[data-ctoggle]');
-  if (ct) {
-    const c = coupons.find(x => x.id === ct.dataset.ctoggle);
+  if (act('[data-ctoggle]')) {
+    const c = coupons.find(x => x.id === act('[data-ctoggle]').dataset.ctoggle);
     if (c) await updateDoc(doc(db, 'coupons', c.id), { active: !c.active });
     return;
   }
-
-  const ex = e.target.closest('[data-export]');
-  if (ex) {
-    const k = ex.dataset.export;
-    if (k === 'orders') exportOrders(); else if (k === 'payments') exportPayments(); else exportBackup();
+  if (act('[data-rstop]')) {
+    if (confirm('توقف حساب المطعم؟')) await updateDoc(doc(db, 'users', act('[data-rstop]').dataset.rstop), { role: 'disabled' });
     return;
   }
-
-  const dr = e.target.closest('[data-drange]');
-  if (dr) { dailyRange = Number(dr.dataset.drange); return renderDaily(); }
-
-  const rw = e.target.closest('[data-rweek]');
-  if (rw) { reportWeek = rw.dataset.rweek; return renderReport(); }
-  if (e.target.closest('[data-share]')) {
-    return window.open('https://wa.me/?text=' + encodeURIComponent(buildReport(reportWeek)), '_blank');
-  }
-  if (e.target.closest('[data-copy]')) {
-    try { await navigator.clipboard.writeText(buildReport(reportWeek)); toast('اتنسخ التقرير ✅', 'ok'); }
-    catch { toast('مقدرتش أنسخ، حاول تاني'); }
-    return;
-  }
-
-  const res = e.target.closest('[data-resolve]');
-  if (res) {
-    await updateDoc(doc(db, 'orders', res.dataset.resolve), { issue: null });
-    toast('تم حل المشكلة ✅', 'ok');
-    return;
-  }
-
-  const nt = e.target.closest('[data-note]');
-  if (nt) {
-    const cur = orders.find(o => o.id === nt.dataset.note)?.adminNote || '';
-    const txt = prompt('ملاحظة للمندوب على الطلب (اتركها فاضية عشان تمسحها)', cur);
-    if (txt === null) return;
-    await updateDoc(doc(db, 'orders', nt.dataset.note), { adminNote: txt.trim() });
-    toast('الملاحظة اتحفظت ✅', 'ok');
-    return;
-  }
-
-  const can = e.target.closest('[data-cancel]');
-  if (can) {
-    const reason = prompt('سبب الإلغاء؟ (العميل ما ردش، المنطقة بعيدة، ...)');
-    if (reason !== null) {
-      await updateDoc(doc(db, 'orders', can.dataset.cancel), { status: 'cancelled', cancelReason: reason.trim() || 'بدون سبب' });
-      toast('تم إلغاء الأوردر');
+  if (act('[data-del]')) {
+    if (confirm('توقف حساب المندوب مؤقتاً؟')) {
+      await updateDoc(doc(db, 'users', act('[data-del]').dataset.del), { role: 'disabled' });
+      toast('تم إيقاف المندوب');
     }
     return;
   }
-
-  const open = e.target.closest('[data-open]');
-  if (open) return openAgent(open.dataset.open);
-
-  if (e.target.closest('[data-close]') || e.target.id === 'panel') return closeAgent();
-
-  const p = e.target.closest('[data-period]');
-  if (p) { period = p.dataset.period; renderPanel(); }
+  if (act('[data-resolve]')) {
+    await updateDoc(doc(db, 'orders', act('[data-resolve]').dataset.resolve), { issue: null });
+    toast('تم حل المشكلة ✅', 'ok');
+    return;
+  }
+  if (act('[data-unassign]')) {
+    if (confirm('سحب الطلب وإعادته لكل المناديب؟')) {
+      await updateDoc(doc(db, 'orders', act('[data-unassign]').dataset.unassign), {
+        status: 'new', agentId: null, agentName: null, agentPhone: null, acceptedAt: null, outAt: null
+      });
+      toast('تم سحب الطلب ✅', 'ok');
+    }
+    return;
+  }
+  if (act('[data-note]')) {
+    const id = act('[data-note]').dataset.note;
+    const cur = orders.find(o => o.id === id)?.adminNote || '';
+    const txt = prompt('ملاحظة للمندوب (اتركها فاضية لمسحها)', cur);
+    if (txt === null) return;
+    await updateDoc(doc(db, 'orders', id), { adminNote: txt.trim() });
+    toast('الملاحظة اتحفظت ✅', 'ok');
+    return;
+  }
+  if (act('[data-cancel]')) {
+    const id = act('[data-cancel]').dataset.cancel;
+    const reason = prompt('سبب الإلغاء:');
+    if (reason !== null) {
+      await updateDoc(doc(db, 'orders', id), { status: 'cancelled', cancelReason: reason.trim() || 'ألغته الإدارة' });
+      toast('تم إلغاء الطلب');
+    }
+    return;
+  }
+  if (act('[data-addpay]')) {
+    const id = act('[data-addpay]').dataset.addpay;
+    const amount = Number($('payAmt').value);
+    if (!amount || amount <= 0) return toast('اكتب مبلغاً صحيحاً');
+    await addDoc(collection(db, 'payments'), { agentId: id, amount, note: $('payNote').value.trim(), kind: 'payment', createdAt: serverTimestamp() });
+    toast('تم تسجيل الدفعة ✅', 'ok');
+    return;
+  }
+  if (act('[data-zero]')) {
+    const id = act('[data-zero]').dataset.zero;
+    const acc = accountOf(id);
+    if (acc.balance <= 0) return toast('الحساب مسوّى بالفعل');
+    if (!confirm(`تصفير الحساب بمبلغ ${acc.balance} جنيه؟`)) return;
+    await addDoc(collection(db, 'payments'), { agentId: id, amount: acc.balance, note: 'تصفير الحساب', kind: 'zero', createdAt: serverTimestamp() });
+    toast('تم تصفير الحساب ✅', 'ok');
+    return;
+  }
+  if (act('[data-close]') || t.id === 'panel') return closeAgent();
+  if (act('[data-open]')) return openAgent(act('[data-open]').dataset.open);
 });
+
+// تحديث الإجماليات كل ما تتغير الطلبات أو الدفعات
+setInterval(refreshTotals, 120000);
 </script>
 </body>
 </html>
